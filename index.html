@@ -66,6 +66,7 @@
     <nav class="nav-tabs" aria-label="分析功能分頁">
       <button class="nav-tab active" data-tab="terminal">📊 個股技術與金主終端</button>
       <button class="nav-tab" data-tab="supply">🏦 金主轉投資與美日聯盟圖</button>
+      <button class="nav-tab" data-tab="shareholders">🏛️ 股東結構</button>
       <button class="nav-tab" data-tab="financials">📑 2025 財報與估值趨勢</button>
       <button class="nav-tab" data-tab="compare">⚡ 多股對比與排行</button>
       <button class="nav-tab" data-tab="bio-matrix">🎯 同業矩陣與剪刀差</button>
@@ -459,6 +460,11 @@
     <section class="tab-panel" id="tab-bio-deep">
       <div id="bioDeepRoot"></div>
     </section>
+
+    <!-- 分頁 9：全站股東結構（集保大戶・中實戶・散戶・董監內部人・機構外資・四象限與排行） -->
+    <section class="tab-panel" id="tab-shareholders">
+      <div id="shareholdersRoot"></div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -474,5 +480,6 @@
   <script src="./js/app.js?v=20261207a"></script>
   <script src="./js/tws_case.js?v=20261207a"></script>
   <script src="./js/bio_analytics.js?v=20261207a"></script>
+  <script src="./js/shareholders.js?v=20261207b"></script>
 </body>
 </html>
