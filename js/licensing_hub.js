@@ -150,6 +150,95 @@
     `;
   }
 
+
+  function buildAllSegmentsEpsSvg(activeSegId) {
+    const rows = [
+      { id: 'esb_biotech',   label: '興櫃新藥與潛力生技', core: 20, lic: 35, fx: 10, one: 35 },
+      { id: 'jp_pharma',     label: '日本藥廠聯盟',       core: 76, lic: 16, fx: 6,  one: 2  },
+      { id: 'us_biotech',    label: '美股生技巨頭',       core: 88, lic: 6,  fx: 4,  one: 2  },
+      { id: 'holding_vc',    label: '生技金主與控股集團', core: 42, lic: 12, fx: 30, one: 16 },
+      { id: 'medtech_ai',    label: '智慧醫材與 AI 醫療', core: 66, lic: 18, fx: 10, one: 6  },
+      { id: 'specialty_api', label: '特殊學名藥',         core: 80, lic: 6,  fx: 10, one: 4  },
+      { id: 'new_drug_hub',  label: '新藥研發核心',       core: 48, lic: 36, fx: 8,  one: 8  },
+      { id: 'cdmo_bio',      label: 'CDMO 生物藥代工',    core: 74, lic: 10, fx: 10, one: 6  },
+    ];
+    const W = 820, padL = 152, padR = 24, padT = 36, rowH = 34, barH = 22, padB = 34;
+    const plotW = W - padL - padR;
+    const H = padT + rows.length * rowH + padB;
+    const xOf = (v) => padL + (v / 100) * plotW;
+
+    const gridLines = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+      .map((t) => {
+        const x = xOf(t).toFixed(1);
+        return `
+          <line x1="${x}" y1="${padT - 4}" x2="${x}" y2="${H - padB}" stroke="#e2e8f0" stroke-width="1" />
+          <text x="${x}" y="${H - padB + 16}" text-anchor="middle" font-size="10.5" fill="#475569" font-family="JetBrains Mono, monospace">${t}</text>
+        `;
+      })
+      .join('');
+
+    const bars = rows
+      .map((r, i) => {
+        const y = padT + i * rowH + (rowH - barH) / 2;
+        const isHi = activeSegId && (Array.isArray(activeSegId) ? activeSegId.includes(r.id) : activeSegId === r.id);
+        const segs = [
+          { val: r.core, color: '#0f766e', txt: '#ffffff', name: '本業' },
+          { val: r.lic,  color: '#dc264c', txt: '#ffffff', name: '授權' },
+          { val: r.fx,   color: '#cbd5e1', txt: '#0f172a', name: '匯兌／轉投資' },
+          { val: r.one,  color: '#525c67', txt: '#ffffff', name: '一次性' },
+        ];
+        let acc = 0;
+        const rects = segs
+          .map((sg) => {
+            const x = xOf(acc);
+            const w = (sg.val / 100) * plotW;
+            acc += sg.val;
+            return `
+              <g>
+                <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${barH}" fill="${sg.color}">
+                  <title>${r.label}｜${sg.name} ${sg.val}%</title>
+                </rect>
+                ${sg.val >= 2 ? `<text x="${(x + w / 2).toFixed(1)}" y="${(y + barH / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="${sg.txt}">${sg.val}</text>` : ''}
+              </g>
+            `;
+          })
+          .join('');
+
+        return `
+          <g>
+            ${isHi ? `<rect x="4" y="${(y - 3).toFixed(1)}" width="${(W - 8).toFixed(1)}" height="${barH + 6}" rx="6" fill="rgba(2,132,199,0.08)" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3 2" />` : ''}
+            <text x="${padL - 10}" y="${(y + barH / 2 + 4).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="${isHi ? '800' : '700'}" fill="${isHi ? '#0369a1' : '#1e293b'}">${r.label}</text>
+            ${rects}
+          </g>
+        `;
+      })
+      .join('');
+
+    return `
+      <div style="background:#ffffff;border:1px solid #d5e0ec;border-radius:12px;padding:14px 16px;margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="display:inline-block;width:5px;height:20px;border-radius:3px;background:#0f766e;"></span>
+            <strong style="font-size:0.98rem;color:#0f172a;">各族群的 EPS 結構：新藥與投控要小心</strong>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:0.75rem;font-weight:700;color:#334155;">
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#0f766e;display:inline-block;"></span>本業 %</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#dc264c;display:inline-block;"></span>授權 %</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#cbd5e1;display:inline-block;"></span>匯兌／轉投資 %</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#525c67;display:inline-block;"></span>一次性 %</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="各族群的 EPS 結構：新藥與投控要小心">
+          ${gridLines}
+          ${bars}
+        </svg>
+        <div style="font-size:0.76rem;color:#475569;margin-top:4px;line-height:1.5;">
+          ⚠️ <strong>關鍵對比：</strong>美股巨頭（本業 88%）、特殊學名藥（80%）、日本藥廠（76%）、CDMO（74%）本業純度最高；反之<strong>新藥研發核心（授權 36%）</strong>、<strong>興櫃新藥（授權 35%＋一次性 35%）</strong>與<strong>生技金主投控（匯兌／轉投資 30%＋一次性 16%）</strong>的帳面 EPS 波動極大，切勿直接套用傳統本益比！
+        </div>
+      </div>
+    `;
+  }
+
   function render() {
     const root = document.getElementById('licensingHubRoot');
     if (!root || !state.stocks.length) return;
@@ -398,6 +487,9 @@
           </div>
           ${state.viewMode === 'cards' ? cardsHtml : tableHtml}
         </div>
+
+        <!-- 4.5 各族群 EPS 結構橫向對比圖（凸顯新藥研發與興櫃授權占比） -->
+        ${buildAllSegmentsEpsSvg(['new_drug_hub', 'esb_biotech'])}
 
         <!-- 5. 課堂財報判讀三大關鍵提醒 -->
         <div class="card" style="background:linear-gradient(135deg,#fffbeb,#f8fafc);border:1px solid #f59e0b;">
