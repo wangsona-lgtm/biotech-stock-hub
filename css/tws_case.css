@@ -1,0 +1,370 @@
+/* ==========================================================================
+   台智雲 (TWS) × 醫療 AI 算力專題個案樣式
+   完全承襲 BIO·PULSE 深色晶圓科技終端視覺系統
+   ========================================================================== */
+
+.tws-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 醒目使用前留意橫幅 */
+.tws-notice-banner {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(245, 158, 11, 0.06));
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tws-notice-icon {
+  font-size: 20px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.tws-notice-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--amber);
+  margin-bottom: 4px;
+}
+
+.tws-notice-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.tws-notice-list li + li {
+  margin-top: 3px;
+}
+
+/* Hero 公司檔案卡 */
+.tws-hero-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.tws-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tws-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--cyan);
+}
+
+.tws-pill.amber {
+  border-color: rgba(251, 191, 36, 0.42);
+  background: rgba(251, 191, 36, 0.14);
+  color: var(--amber);
+}
+
+.tws-pill.indigo {
+  border-color: rgba(129, 140, 248, 0.42);
+  background: rgba(129, 140, 248, 0.14);
+  color: var(--indigo);
+}
+
+.tws-pill.rose {
+  border-color: rgba(255, 77, 90, 0.42);
+  background: rgba(255, 77, 90, 0.14);
+  color: var(--up);
+}
+
+.tws-main-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.tws-main-sub {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.tws-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tws-stat-box {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px 13px;
+}
+
+.tws-stat-lbl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.tws-stat-val {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.tws-stat-val.cyan { color: var(--cyan); }
+.tws-stat-val.amber { color: var(--amber); }
+.tws-stat-val.green { color: var(--down); }
+
+.tws-stat-sub {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-top: 3px;
+}
+
+/* 2-Col & 3-Col Layouts */
+.tws-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tws-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* 營收結構視覺化 */
+.tws-rev-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.tws-donut-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.tws-rev-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tws-rev-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.83rem;
+  margin-bottom: 5px;
+}
+
+.tws-rev-track {
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.tws-rev-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.tws-rev-desc {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* 發展時間軸 */
+.tws-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 22px;
+}
+
+.tws-timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--cyan), var(--indigo), var(--down));
+  opacity: 0.55;
+}
+
+.tws-tl-item {
+  position: relative;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tws-tl-item:hover {
+  border-color: var(--border-strong);
+  transform: translateX(2px);
+}
+
+.tws-tl-dot {
+  position: absolute;
+  left: -20px;
+  top: 15px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--cyan);
+  border: 2px solid var(--bg-base);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+}
+
+.tws-tl-year {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--cyan);
+}
+
+.tws-tl-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 2px 0 4px;
+}
+
+.tws-tl-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* 概念卡與醫療場景卡 */
+.tws-feature-card {
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tws-feature-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tws-feature-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.tws-feature-desc {
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.tws-feature-meta {
+  font-size: 0.75rem;
+  color: var(--cyan);
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 8px;
+  padding: 6px 9px;
+}
+
+/* 延伸觀察分析區塊（明確區隔非原始報導） */
+.tws-analysis-card {
+  background: linear-gradient(145deg, rgba(30, 27, 75, 0.55), rgba(13, 20, 36, 0.94));
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+}
+
+.tws-analysis-callout {
+  font-size: 0.78rem;
+  color: #e0e7ff;
+  background: rgba(129, 140, 248, 0.16);
+  border: 1px dashed rgba(129, 140, 248, 0.45);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.tws-obs-item {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(129, 140, 248, 0.24);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.tws-obs-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--indigo);
+  margin-bottom: 4px;
+}
+
+.tws-obs-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.tws-obs-desc {
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+  .tws-profile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tws-grid-2,
+  .tws-grid-3,
+  .tws-rev-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .tws-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

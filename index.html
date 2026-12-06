@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/tws_case.css?v=20261206a">
 </head>
 <body>
 
@@ -67,6 +68,7 @@
       <button class="nav-tab" data-tab="financials">📑 2025 財報與估值趨勢</button>
       <button class="nav-tab" data-tab="compare">⚡ 多股對比與排行</button>
       <button class="nav-tab" data-tab="pipeline">⚙️ 自選與建站 SOP</button>
+      <button class="nav-tab" data-tab="tws-case">🧠 台智雲 (TWS) 醫療 AI 專題</button>
     </nav>
 
     <!-- 分頁 1：個股技術分析與金主/美日合作終端 -->
@@ -439,6 +441,11 @@
         </div>
       </div>
     </section>
+
+    <!-- 分頁 6：台智雲 (TWS) 醫療 AI 算力專題個案（興櫃個案，未列入 46 檔行情標的） -->
+    <section class="tab-panel" id="tab-tws-case">
+      <div id="twsCaseRoot"></div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -452,5 +459,6 @@
   <script src="./js/charts.js"></script>
   <script src="./js/alliance_graph.js"></script>
   <script src="./js/app.js"></script>
+  <script src="./js/tws_case.js?v=20261206a"></script>
 </body>
 </html>
