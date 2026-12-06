@@ -282,12 +282,16 @@
     const bora = state.stocksById.get("6472");
 
     const upCount = stocks.filter((s) => s.latest.change_pct > 0).length;
+    const downCount = stocks.filter((s) => s.latest.change_pct < 0).length;
+    const flatCount = stocks.length - upCount - downCount;
     const bullMaCount = stocks.filter((s) => s.metrics.ma20 && s.latest.close >= s.metrics.ma20).length;
 
     const twBackerCount = twStocks.filter((s) => s.capital_backers && s.capital_backers.has_listed_backer).length;
     const twTwseCount = twStocks.filter((s) => s.exchange === "TWSE").length;
     const twTpexCount = twStocks.filter((s) => s.exchange === "TPEx").length;
     const twEsbCount = twStocks.filter((s) => s.exchange === "ESB").length;
+    const usCount = stocks.filter((s) => s.market === "US").length;
+    const jpCount = stocks.filter((s) => s.market === "JP").length;
     const twJpCount = twStocks.filter((s) => s.intl_coop && s.intl_coop.has_jp).length;
     const twUsCount = twStocks.filter((s) => s.intl_coop && s.intl_coop.has_us).length;
     const twMouCount = twStocks.filter((s) => s.intl_coop && s.intl_coop.has_mou).length;
@@ -309,8 +313,8 @@
       </div>
       <div class="kpi-card">
         <div class="kpi-label"><span>生技族群多空溫度計</span><span class="mono">${stocks.length} 檔個股</span></div>
-        <div class="kpi-value mono">${upCount} 漲 / ${stocks.length - upCount} 跌</div>
-        <div class="kpi-sub">上市 ${twTwseCount} · 上櫃 ${twTpexCount} · 興櫃 ${twEsbCount} ｜ 站MA20 <span class="mono" style="color:var(--cyan)">${bullMaCount}</span></div>
+        <div class="kpi-value mono">${upCount} 漲 / ${downCount} 跌${flatCount > 0 ? ` / ${flatCount} 平` : ""}</div>
+        <div class="kpi-sub">上市 ${twTwseCount} · 上櫃 ${twTpexCount} · 興櫃 ${twEsbCount} · 美股 ${usCount} · 日股 ${jpCount} ｜ 站MA20 <span class="mono" style="color:var(--cyan)">${bullMaCount}</span></div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label"><span>台股金主轉投資與美日聯盟</span><span class="mono">${twStocks.length} 檔台股</span></div>
