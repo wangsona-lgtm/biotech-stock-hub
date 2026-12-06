@@ -295,6 +295,7 @@
     const twJpCount = twStocks.filter((s) => s.intl_coop && s.intl_coop.has_jp).length;
     const twUsCount = twStocks.filter((s) => s.intl_coop && s.intl_coop.has_us).length;
     const twMouCount = twStocks.filter((s) => s.intl_coop && s.intl_coop.has_mou).length;
+    const twLicCount = twStocks.filter((s) => s.licensing && s.licensing.has_licensing).length;
 
     el.innerHTML = `
       <div class="kpi-card">
@@ -318,8 +319,8 @@
       </div>
       <div class="kpi-card">
         <div class="kpi-label"><span>台股金主轉投資與美日聯盟</span><span class="mono">${twStocks.length} 檔台股</span></div>
-        <div class="kpi-value mono" style="font-size:1.15rem;color:#b45309">${twBackerCount} 檔金主入股 · ${twMouCount} 檔 MOU/合資</div>
-        <div class="kpi-sub">🇯🇵 日本合作 <span class="mono" style="color:#be185d">${twJpCount} 檔</span> ｜ 🇺🇸 美國合作 <span class="mono" style="color:var(--cyan)">${twUsCount} 檔</span></div>
+        <div class="kpi-value mono" style="font-size:1.08rem;color:#b45309">${twBackerCount} 檔金主 · ${twLicCount} 檔授權金</div>
+        <div class="kpi-sub">🇯🇵 日本 <span class="mono" style="color:#be185d">${twJpCount}</span> ｜ 🇺🇸 美國 <span class="mono" style="color:var(--cyan)">${twUsCount}</span> ｜ 📝 MOU <span class="mono" style="color:var(--indigo)">${twMouCount}</span></div>
       </div>
     `;
   }
@@ -335,6 +336,7 @@
       { id: "is_esb", label: "🌱 興櫃" },
       { id: "insti_buy5", label: "🔥 法人5日買超" },
       { id: "big_holder", label: "🐋 千張大戶>=45%" },
+      { id: "has_licensing", label: "💰 擁有授權金" },
       { id: "has_backer", label: "🏦 有金主" },
       { id: "has_jp", label: "🇯🇵 日本合作" },
       { id: "has_us", label: "🇺🇸 美國合作" },
@@ -364,6 +366,7 @@
     if (pillId === "is_esb") return stock.exchange === "ESB";
     if (pillId === "insti_buy5") return Boolean(stock.chips && stock.chips.insti_5d && stock.chips.insti_5d.total > 0);
     if (pillId === "big_holder") return Boolean(stock.chips && stock.chips.tdcc && stock.chips.tdcc.big1000_pct >= 45);
+    if (pillId === "has_licensing") return Boolean(stock.licensing && stock.licensing.has_licensing);
     if (pillId === "has_backer") return Boolean(stock.capital_backers && stock.capital_backers.has_listed_backer);
     if (pillId === "has_jp") return Boolean(stock.intl_coop && stock.intl_coop.has_jp);
     if (pillId === "has_us") return Boolean(stock.intl_coop && stock.intl_coop.has_us);
@@ -385,6 +388,10 @@
       coop.summary || "",
       ...(coop.partners || []).map((p) => `${p.country} ${p.partner} ${p.coop_type} ${p.detail || ""}`),
     ].join(" ");
+    const lic = stock.licensing || {};
+    const licText = lic.has_licensing
+      ? `授權金 權利金 里程碑金 ${lic.drug || ""} ${lic.partner || ""} ${lic.deal_value || ""} ${lic.revenue_type || ""} ${lic.summary || ""}`
+      : "";
 
     return (
       stock.id.toLowerCase().includes(q) ||
@@ -392,7 +399,8 @@
       stock.en_name.toLowerCase().includes(q) ||
       stock.segment_label.toLowerCase().includes(q) ||
       backerText.toLowerCase().includes(q) ||
-      coopText.toLowerCase().includes(q)
+      coopText.toLowerCase().includes(q) ||
+      licText.toLowerCase().includes(q)
     );
   }
 
@@ -427,6 +435,7 @@
         const cb = s.capital_backers || {};
         const coop = s.intl_coop || {};
         const miniTags = [
+          s.licensing && s.licensing.has_licensing ? "💰" : "",
           cb.has_listed_backer ? "🏦" : "",
           coop.has_jp ? "🇯🇵" : "",
           coop.has_us ? "🇺🇸" : "",
@@ -564,7 +573,27 @@
         }).join("") + `</div>`
       : `<div style="color:var(--text-dim);font-size:0.8rem">此為市場基準指標或尚無特定公開美日夥伴專案。</div>`;
 
-    containerEl.innerHTML = statusPills + summaryHtml + listHtml;
+    const lic = stock.licensing || {};
+    const licHtml = lic.has_licensing
+      ? `
+        <div class="licensing-box">
+          <div class="licensing-head">
+            <span class="licensing-title">💰 擁有國際授權金 / 里程碑金與分潤結構</span>
+            <span class="bio-badge is-lic">授權收割題材</span>
+          </div>
+          <div class="licensing-grid">
+            <div><span class="lic-lbl">授權藥物／產品：</span><strong>${escHtml(lic.drug || "—")}</strong></div>
+            <div><span class="lic-lbl">授權國際夥伴：</span><strong>${escHtml(lic.partner || "—")}</strong></div>
+            <div><span class="lic-lbl">授權金規模：</span><strong style="color:#047857">${escHtml(lic.deal_value || "—")}</strong></div>
+            <div><span class="lic-lbl">收入模式：</span><span>${escHtml(lic.revenue_type || "—")}</span></div>
+            <div style="grid-column:1 / -1"><span class="lic-lbl">目前進度：</span><span>${escHtml(lic.stage || "—")}</span></div>
+          </div>
+          ${lic.summary ? `<div class="licensing-summary">${escHtml(lic.summary)}</div>` : ""}
+        </div>
+      `
+      : "";
+
+    containerEl.innerHTML = statusPills + licHtml + summaryHtml + listHtml;
   }
 
   function renderTerminal() {
@@ -591,6 +620,7 @@
             <h2>${s.name} <span class="mono" style="color:var(--cyan);font-size:1.2rem">${s.id}</span></h2>
             <span class="tag-chip">${s.segment_label}</span>
             <span class="tag-chip tag-exchange mono">${s.exchange} · ${s.currency}</span>
+            ${s.licensing && s.licensing.has_licensing ? `<span class="tag-chip" style="background:#dcfce7;border-color:#16a34a;color:#15803d;font-weight:700">💰 擁有授權金</span>` : ""}
             ${s.fundamentals.earnings_date ? `<span class="tag-chip" style="background:#fef3c7;border-color:#f59e0b;color:#b45309">📅 財報 ${s.fundamentals.earnings_date}</span>` : ""}
             <button class="btn" id="heroStarBtn" style="padding:4px 10px;font-size:0.76rem">
               <span style="color:${starred ? "var(--amber)" : "var(--text-dim)"}">★</span> ${starred ? "已加自選" : "加入自選"}
@@ -887,6 +917,7 @@
       { id: "is_esb", label: "🌱 興櫃 (ESB)" },
       { id: "insti_buy5", label: "🔥 法人5日買超" },
       { id: "big_holder", label: "🐋 千張大戶>=45%" },
+      { id: "has_licensing", label: "💰 擁有授權金" },
       { id: "has_backer", label: "🏦 有上市櫃金主" },
       { id: "has_jp", label: "🇯🇵 有日本合作" },
       { id: "has_us", label: "🇺🇸 有美國合作" },
@@ -1019,7 +1050,7 @@
         return `
         <tr data-id="${s.id}">
           <td>
-            <div style="font-weight:700">${s.name}</div>
+            <div style="font-weight:700">${s.name}${s.licensing && s.licensing.has_licensing ? ` <span class="bio-badge is-lic" style="padding:1px 6px;font-size:0.64rem;margin-left:3px">💰授權金</span>` : ""}</div>
             <div class="mono" style="font-size:0.72rem;color:var(--text-dim)">${s.id} · ${fmtExchLabel(s)}</div>
           </td>
           <td><span class="tag-chip">${s.segment_label}</span></td>

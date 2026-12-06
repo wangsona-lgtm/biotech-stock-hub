@@ -306,7 +306,7 @@
         <td><strong>台智雲 (7735)</strong> <span class="tws-pill amber" style="margin-left:4px;">興櫃個案</span></td>
         <td>ICT 算力基建＋醫療 AI</td>
         <td class="mono" style="color:var(--cyan); font-weight:800;">NT$25.83 億 <span style="font-size:0.7rem;color:var(--up);">(+198.5%)</span></td>
-        <td class="mono" style="color:var(--text-muted);">未列入 46 檔（2025 轉盈）</td>
+        <td class="mono" style="color:var(--text-muted);">未列入站內標的（2025 轉盈）</td>
         <td class="mono" style="color:var(--text-muted);">興櫃無即時 PE</td>
         <td class="mono" style="color:var(--amber);">剛轉盈尚未配息</td>
         <td style="font-size:0.75rem; color:var(--text-muted);">華碩集團 74.18%（ICT 金主）</td>
@@ -377,7 +377,7 @@
           <div>
             <div class="tws-notice-title">使用前請留意（標的範圍・資本額口徑・報導與分析界線）</div>
             <ul class="tws-notice-list">
-              <li><strong>不在網站 46 檔追蹤標的內：</strong>台智雲 (7735) 為<strong>興櫃公司</strong>（2026 年 5 月底登錄興櫃），<strong>未列入 BIO·PULSE 的 46 檔標的</strong>，故本站無其即時行情或自動財報，本專題亦<strong>不提供任何買賣評等或目標價</strong>。</li>
+              <li><strong>不在網站 52 檔追蹤標的內：</strong>台智雲 (7735) 為<strong>興櫃公司</strong>（2026 年 5 月底登錄興櫃），<strong>未列入 BIO·PULSE 的 52 檔追蹤標的（51 檔個股＋^NBI）</strong>，故本站無其即時行情或自動財報，本專題亦<strong>不提供任何買賣評等或目標價</strong>。</li>
               <li><strong>資本額口徑：</strong>公司檔案採用實收資本額 <strong>4 億 3,331 萬元</strong>（截至 2026 年 4 月底，華碩集團合計持股 74.18%）。</li>
               <li><strong>報導與分析明確區隔：</strong>基本事實整理自<strong>${TWS_DATA.sourceCitation}</strong>；以下「同業比較、剪刀差／匯率、護城河、影響因子、EPS 結構、內外銷與延伸觀察」均屬<strong>延伸分析視角，非原始報導內容</strong>。</li>
             </ul>
@@ -390,7 +390,7 @@
             <div>
               <div class="tws-badge-row">
                 <span class="tws-pill">🧠 專題個案研究</span>
-                <span class="tws-pill amber">🌱 興櫃公司 7735（未列入 46 檔行情標的）</span>
+                <span class="tws-pill amber">🌱 興櫃公司 7735（未列入站內行情標的）</span>
                 <span class="tws-pill indigo">🏦 ICT 集團金主：華碩 (2357) 74.18%</span>
                 <span class="tws-pill rose">🚫 無買賣評等</span>
               </div>

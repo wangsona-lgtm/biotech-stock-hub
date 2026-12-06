@@ -1637,3 +1637,54 @@ table.data-table {
   color: #ffffff;
   border-color: #0284c7;
 }
+
+/* === 💰 擁有授權金明細卡片（淺色高對比投影樣式） === */
+.bio-badge.is-lic {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #15803d;
+  font-weight: 700;
+}
+.licensing-box {
+  margin: 10px 0 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ecfdf5, #fefce8);
+  border: 1.5px solid #34d399;
+}
+.licensing-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.licensing-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #065f46;
+}
+.licensing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  font-size: 0.78rem;
+  color: #0f172a;
+  line-height: 1.45;
+}
+.licensing-grid .lic-lbl {
+  color: #475569;
+  font-weight: 600;
+}
+.licensing-summary {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(5, 150, 105, 0.35);
+  font-size: 0.77rem;
+  color: #1e293b;
+  line-height: 1.5;
+}
+@media (max-width: 720px) {
+  .licensing-grid { grid-template-columns: 1fr; }
+}

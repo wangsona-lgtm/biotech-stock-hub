@@ -453,7 +453,7 @@
         <div class="card">
           <div class="card-header">
             <div class="card-title">🎯 生技同業比較矩陣（五力雷達・真實累計報酬・全產業四象限・同賽道排名）</div>
-            <span class="ba-pill cyan">即時串接 45 檔真實財報與日收盤價</span>
+            <span class="ba-pill cyan">即時串接全站真實財報與日收盤價</span>
           </div>
 
           <div class="ba-subtabs" role="tablist">
@@ -861,7 +861,7 @@
     const el = document.getElementById('baSubQuadrant');
     if (!el) return;
     const isPB = state.quadXAxis === 'pb';
-    const xLabel = isPB ? '淨值比 P/B（含研發期全 45 檔，越左越便宜）➔' : '本益比 P/E（獲利生技股，越左越便宜）➔';
+    const xLabel = isPB ? '淨值比 P/B（含研發期全站生技股，越左越便宜）➔' : '本益比 P/E（獲利生技股，越左越便宜）➔';
     const xMin = isPB ? 0.4 : 6;
     const xMax = isPB ? 10 : 65;
     const xMed = isPB ? 3.2 : 24;
@@ -902,7 +902,7 @@
       <div class="ba-row">
         <span style="font-size:0.76rem; color:var(--text-muted); font-weight:700;">X 軸估值：</span>
         <button type="button" class="ba-chip ${!isPB ? 'active' : ''}" data-bqx="pe">本益比 P/E (獲利股)</button>
-        <button type="button" class="ba-chip ${isPB ? 'active' : ''}" data-bqx="pb">淨值比 P/B (全 45 檔含新藥)</button>
+        <button type="button" class="ba-chip ${isPB ? 'active' : ''}" data-bqx="pb">淨值比 P/B (全站含新藥)</button>
         <span style="font-size:0.76rem; color:var(--text-muted); font-weight:700; margin-left:10px;">Y 軸指標：</span>
         ${Object.entries(yMap).map(([k, v]) => `<button type="button" class="ba-chip ${state.quadYAxis === k ? 'active' : ''}" data-bqy="${k}">${v.label}</button>`).join('')}
       </div>

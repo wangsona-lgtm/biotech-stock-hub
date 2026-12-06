@@ -1438,6 +1438,7 @@ def main() -> int:
                 "is_index": bool(item.get("is_index", False)),
                 "capital_backers": item.get("capital_backers"),
                 "intl_coop": item.get("intl_coop"),
+                "licensing": item.get("licensing"),
                 "latest": {
                     "date": latest_bar["d"],
                     "open": latest_bar["o"],
