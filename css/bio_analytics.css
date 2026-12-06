@@ -1,0 +1,392 @@
+/* ==========================================================================
+   BIO·PULSE 生技股深度分析模組（同業比較矩陣・剪刀差匯率・護城河・EPS・內外銷）
+   完全承襲 BIO·PULSE 深色晶圓科技終端視覺系統（台股紅漲綠跌語意）
+   ========================================================================== */
+
+.ba-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ba-focus-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.ba-stock-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.ba-stock-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.ba-code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 7px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--cyan);
+}
+
+.ba-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.ba-pill.cyan { background: rgba(56, 189, 248, 0.12); border-color: var(--border-strong); color: var(--cyan); }
+.ba-pill.amber { background: var(--amber-bg); border-color: rgba(251, 191, 36, 0.4); color: var(--amber); }
+.ba-pill.indigo { background: rgba(129, 140, 248, 0.14); border-color: rgba(129, 140, 248, 0.4); color: var(--indigo); }
+
+.ba-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ba-select {
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ba-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ba-kpi {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+.ba-kpi-lbl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.ba-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-top: 3px;
+}
+
+.ba-kpi-val.cyan { color: var(--cyan); }
+.ba-kpi-val.amber { color: var(--amber); }
+.ba-kpi-val.up { color: var(--up); }
+.ba-kpi-val.down { color: var(--down); }
+
+.ba-kpi-sub {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* Subtabs & Chips */
+.ba-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ba-subtab {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.65);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ba-subtab:hover {
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+.ba-subtab.active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.24));
+  color: var(--text-main);
+  border-color: var(--cyan);
+}
+
+.ba-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ba-chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ba-chip:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.ba-chip.active {
+  background: var(--cyan);
+  color: #050811;
+  border-color: var(--cyan);
+}
+
+.ba-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Grids & Containers */
+.ba-radar-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.ba-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ba-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ba-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ba-chart-box {
+  background: rgba(7, 11, 22, 0.78);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.ba-diag-banner {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.14));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  margin-bottom: 12px;
+}
+
+.ba-diag-banner h4 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--cyan);
+  margin-bottom: 5px;
+}
+
+.ba-diag-banner p {
+  font-size: 0.81rem;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.ba-info-card {
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ba-info-card h4 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.ba-info-card p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ba-rank {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--text-main);
+}
+
+.ba-rank.r1 { background: rgba(251, 191, 36, 0.22); color: var(--amber); }
+.ba-rank.r2 { background: rgba(226, 232, 240, 0.22); color: #e2e8f0; }
+.ba-rank.r3 { background: rgba(251, 146, 60, 0.22); color: #fb923c; }
+
+.ba-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ba-bar-track {
+  flex: 1;
+  min-width: 68px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+
+.ba-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cyan), var(--indigo));
+}
+
+.ba-table-row-active {
+  background: rgba(56, 189, 248, 0.12) !important;
+}
+
+/* Sensitivity Simulator */
+.ba-sim-box {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 27, 75, 0.52));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-top: 14px;
+}
+
+.ba-slider-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.ba-slider-item label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.ba-slider-item strong {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+}
+
+.ba-slider-item input[type="range"] {
+  width: 100%;
+  accent-color: #38bdf8;
+}
+
+.ba-sim-out {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(5, 8, 17, 0.65);
+  border: 1px solid var(--border);
+  font-size: 0.81rem;
+  line-height: 1.6;
+}
+
+/* Stacked EPS Composition Bar */
+.ba-eps-stack {
+  display: flex;
+  height: 28px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 10px 0 8px;
+}
+
+.ba-eps-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+  .ba-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ba-radar-layout,
+  .ba-grid-2,
+  .ba-grid-3,
+  .ba-grid-4,
+  .ba-slider-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .ba-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

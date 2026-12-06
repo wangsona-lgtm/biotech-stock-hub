@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css">
   <link rel="stylesheet" href="./css/tws_case.css?v=20261206b">
+  <link rel="stylesheet" href="./css/bio_analytics.css?v=20261206c">
 </head>
 <body>
 
@@ -67,6 +68,8 @@
       <button class="nav-tab" data-tab="supply">🏦 金主轉投資與美日聯盟圖</button>
       <button class="nav-tab" data-tab="financials">📑 2025 財報與估值趨勢</button>
       <button class="nav-tab" data-tab="compare">⚡ 多股對比與排行</button>
+      <button class="nav-tab" data-tab="bio-matrix">🎯 同業矩陣與剪刀差</button>
+      <button class="nav-tab" data-tab="bio-deep">🛡️ 護城河・EPS・內外銷</button>
       <button class="nav-tab" data-tab="pipeline">⚙️ 自選與建站 SOP</button>
       <button class="nav-tab" data-tab="tws-case">🧠 台智雲 (TWS) 醫療 AI 專題</button>
     </nav>
@@ -446,6 +449,16 @@
     <section class="tab-panel" id="tab-tws-case">
       <div id="twsCaseRoot"></div>
     </section>
+
+    <!-- 分頁 7：同業比較矩陣（五力雷達・累計報酬・四象限・排名）與剪刀差匯率現金流 KPI -->
+    <section class="tab-panel" id="tab-bio-matrix">
+      <div id="bioMatrixRoot"></div>
+    </section>
+
+    <!-- 分頁 8：三大護城河・六大股價影響因子・EPS 組成與含金量・內外銷與海外布局 -->
+    <section class="tab-panel" id="tab-bio-deep">
+      <div id="bioDeepRoot"></div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -459,6 +472,7 @@
   <script src="./js/charts.js"></script>
   <script src="./js/alliance_graph.js"></script>
   <script src="./js/app.js"></script>
-  <script src="./js/tws_case.js?v=20261206b"></script></script>
+  <script src="./js/tws_case.js?v=20261206b"></script>
+  <script src="./js/bio_analytics.js?v=20261206c"></script>
 </body>
 </html>
