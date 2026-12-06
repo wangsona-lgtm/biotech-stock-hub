@@ -4,21 +4,21 @@
  */
 window.BioCharts = (function () {
   const COLORS = {
-    up: "#ff4d5a",
-    down: "#00d084",
-    flat: "#94a3b8",
-    grid: "rgba(56, 189, 248, 0.08)",
-    axisText: "#64748b",
-    crosshair: "rgba(148, 163, 184, 0.55)",
-    ma5: "#fbbf24",
-    ma20: "#38bdf8",
-    ma60: "#a78bfa",
-    bbLine: "rgba(129, 140, 248, 0.6)",
-    bbFill: "rgba(129, 140, 248, 0.08)",
-    areaLine: "#38bdf8",
-    rsiLine: "#f472b6",
-    difLine: "#38bdf8",
-    deaLine: "#fbbf24",
+    up: "#dc2626",
+    down: "#059669",
+    flat: "#64748b",
+    grid: "rgba(15, 23, 42, 0.09)",
+    axisText: "#475569",
+    crosshair: "rgba(71, 85, 105, 0.6)",
+    ma5: "#d97706",
+    ma20: "#0284c7",
+    ma60: "#7c3aed",
+    bbLine: "rgba(79, 70, 229, 0.65)",
+    bbFill: "rgba(79, 70, 229, 0.08)",
+    areaLine: "#0284c7",
+    rsiLine: "#db2777",
+    difLine: "#0284c7",
+    deaLine: "#d97706",
   };
 
   function setupHiDPI(canvas, heightPx) {
@@ -137,7 +137,7 @@ window.BioCharts = (function () {
       const sign = chg > 0 ? "+" : "";
       const decimals = b.c >= 100 ? 2 : 2;
       const parts = [
-        `<span class="mono" style="color:#e2e8f0;font-weight:700">${b.d}</span>`,
+        `<span class="mono" style="color:#0f172a;font-weight:700">${b.d}</span>`,
         `<span>開 <strong class="mono">${fmtNum(b.o, decimals)}</strong></span>`,
         `<span>高 <strong class="mono up">${fmtNum(b.h, decimals)}</strong></span>`,
         `<span>低 <strong class="mono down">${fmtNum(b.l, decimals)}</strong></span>`,
@@ -194,13 +194,13 @@ window.BioCharts = (function () {
       }
 
       // 副圖邊框與分隔標題
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
+      ctx.strokeStyle = "rgba(2, 132, 199, 0.18)";
       ctx.beginPath();
       ctx.moveTo(pad.left, subTop);
       ctx.lineTo(pad.left + plotW, subTop);
       ctx.stroke();
 
-      ctx.fillStyle = "#94a3b8";
+      ctx.fillStyle = "#475569";
       ctx.textAlign = "left";
       ctx.textBaseline = "bottom";
       ctx.font = "10.5px 'Inter', 'Noto Sans TC', sans-serif";
@@ -272,8 +272,8 @@ window.BioCharts = (function () {
         // 收盤面積圖
         ctx.save();
         const grad = ctx.createLinearGradient(0, mainTop, 0, mainTop + mainH);
-        grad.addColorStop(0, "rgba(56, 189, 248, 0.34)");
-        grad.addColorStop(1, "rgba(56, 189, 248, 0.01)");
+        grad.addColorStop(0, "rgba(2, 132, 199, 0.25)");
+        grad.addColorStop(1, "rgba(2, 132, 199, 0.02)");
 
         ctx.beginPath();
         for (let i = 0; i < n; i++) {
@@ -322,7 +322,7 @@ window.BioCharts = (function () {
           const prevC = i > 0 ? bars[i - 1].c : b.o;
           const isUp = b.c >= prevC;
           const h = ((b.v || 0) / maxV) * (subH - 4);
-          ctx.fillStyle = isUp ? "rgba(255, 77, 90, 0.72)" : "rgba(0, 208, 132, 0.72)";
+          ctx.fillStyle = isUp ? "rgba(220, 38, 38, 0.78)" : "rgba(5, 150, 105, 0.78)";
           ctx.fillRect(xFor(i) - barW / 2, subTop + subH - h, barW, h);
         }
         ctx.fillStyle = COLORS.axisText;
@@ -374,7 +374,7 @@ window.BioCharts = (function () {
         for (let i = 0; i < n; i++) {
           const hv = sHist[i];
           const yv = yMacd(hv);
-          ctx.fillStyle = hv >= 0 ? "rgba(255, 77, 90, 0.72)" : "rgba(0, 208, 132, 0.72)";
+          ctx.fillStyle = hv >= 0 ? "rgba(220, 38, 38, 0.78)" : "rgba(5, 150, 105, 0.78)";
           ctx.fillRect(xFor(i) - barW / 2, Math.min(zeroY, yv), barW, Math.max(1, Math.abs(yv - zeroY)));
         }
 
@@ -537,21 +537,21 @@ window.BioCharts = (function () {
 
     // 四象限提示字樣
     ctx.font = "11px 'Inter', 'Noto Sans TC', sans-serif";
-    ctx.fillStyle = "rgba(148, 163, 184, 0.5)";
+    ctx.fillStyle = "rgba(71, 85, 105, 0.72)";
     ctx.textAlign = "left";
     ctx.fillText("低估高動能區", pad.left + 8, pad.top + 14);
     ctx.textAlign = "right";
     ctx.fillText("高估值強勢區", pad.left + plotW - 8, pad.top + 14);
 
     // 軸標籤
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = "#475569";
     ctx.textAlign = "center";
     const axisLabel = isPb
       ? `股價淨值比 P/B（平均 ${avgVal.toFixed(2)}x，適用新藥與 CDMO 全族群）`
       : `本益比 P/E（平均 ${avgVal.toFixed(1)}x，>120x 或虧損研發股未納入）`;
     ctx.fillText(axisLabel, pad.left + plotW / 2, height - 14);
 
-    const mktColor = { TW: "#38bdf8", US: "#a78bfa", JP: "#f472b6" };
+    const mktColor = { TW: "#0284c7", US: "#7c3aed", JP: "#db2777" };
     const points = valid.map((s) => ({
       stock: s,
       x: xFor(s.fundamentals[metricMode]),
@@ -565,13 +565,13 @@ window.BioCharts = (function () {
         const isHot = activePt && activePt.stock.id === pt.stock.id;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, isHot ? pt.r + 3 : pt.r, 0, Math.PI * 2);
-        ctx.fillStyle = pt.stock.metrics.ret_20d >= 0 ? "rgba(255, 77, 90, 0.78)" : "rgba(0, 208, 132, 0.78)";
+        ctx.fillStyle = pt.stock.metrics.ret_20d >= 0 ? "rgba(220, 38, 38, 0.82)" : "rgba(5, 150, 105, 0.82)";
         ctx.fill();
         ctx.lineWidth = isHot ? 2.5 : 1.5;
-        ctx.strokeStyle = isHot ? "#ffffff" : pt.color;
+        ctx.strokeStyle = isHot ? "#0f172a" : pt.color;
         ctx.stroke();
 
-        ctx.fillStyle = isHot ? "#ffffff" : "#cbd5e1";
+        ctx.fillStyle = isHot ? "#0f172a" : "#334155";
         ctx.font = (isHot ? "bold " : "") + "11px 'Inter', 'Noto Sans TC', sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "bottom";
@@ -697,7 +697,7 @@ window.BioCharts = (function () {
         const txt = val !== null ? `${val >= 0 ? "+" : ""}${val.toFixed(2)}%` : "—";
         return `<span style="color:${ln.color};font-weight:700">${ln.stock.id} ${ln.stock.name.split(" ")[0]} <span class="mono">${txt}</span></span>`;
       });
-      hudEl.innerHTML = `<span class="mono" style="color:#e2e8f0;font-weight:700">${dates[i]}</span>` + items.join("");
+      hudEl.innerHTML = `<span class="mono" style="color:#0f172a;font-weight:700">${dates[i]}</span>` + items.join("");
     };
 
     const draw = (hoverIdx = null) => {
@@ -847,10 +847,10 @@ window.BioCharts = (function () {
         ? `<span class="${q.qoq_rev_pct >= 0 ? "up" : "down"}">(${q.qoq_rev_pct >= 0 ? "+" : ""}${q.qoq_rev_pct.toFixed(1)}% QoQ)</span>`
         : "";
       hudEl.innerHTML = [
-        `<span class="mono" style="color:#e2e8f0;font-weight:700">${q.label} (${q.d})</span>`,
-        `<span style="color:#38bdf8">營收 <strong class="mono">${fmtMoneyShort(q.rev, finCurrency)}</strong> ${qoq}</span>`,
+        `<span class="mono" style="color:#0f172a;font-weight:700">${q.label} (${q.d})</span>`,
+        `<span style="color:#0284c7">營收 <strong class="mono">${fmtMoneyShort(q.rev, finCurrency)}</strong> ${qoq}</span>`,
         `<span style="color:#818cf8">營業利益 <strong class="mono">${fmtMoneyShort(q.op, finCurrency)}</strong></span>`,
-        `<span style="color:#f472b6">淨利 <strong class="mono">${fmtMoneyShort(q.ni, finCurrency)}</strong></span>`,
+        `<span style="color:#be185d">淨利 <strong class="mono">${fmtMoneyShort(q.ni, finCurrency)}</strong></span>`,
         `<span>EPS <strong class="mono">${q.eps !== null && q.eps !== undefined ? q.eps.toFixed(2) : "—"}</strong></span>`,
       ].join("");
     };
@@ -877,7 +877,7 @@ window.BioCharts = (function () {
       quarters.forEach((q, i) => {
         const cx = pad.left + (i + 0.5) * slotW;
         if (hoverIdx === i) {
-          ctx.fillStyle = "rgba(56, 189, 248, 0.08)";
+          ctx.fillStyle = "rgba(2, 132, 199, 0.08)";
           ctx.fillRect(pad.left + i * slotW + 2, pad.top, slotW - 4, plotH);
         }
 
@@ -888,11 +888,11 @@ window.BioCharts = (function () {
           ctx.fillRect(cx + xOffset, Math.min(zeroY, yVal), barW, Math.max(2, Math.abs(yVal - zeroY)));
         };
 
-        drawBar(q.rev, -barW * 1.55, "rgba(56, 189, 248, 0.85)");
-        drawBar(q.op, -barW * 0.5, q.op >= 0 ? "rgba(129, 140, 248, 0.85)" : "rgba(255, 77, 90, 0.78)");
-        drawBar(q.ni, barW * 0.55, q.ni >= 0 ? "rgba(244, 114, 182, 0.85)" : "rgba(255, 77, 90, 0.9)");
+        drawBar(q.rev, -barW * 1.55, "rgba(2, 132, 199, 0.85)");
+        drawBar(q.op, -barW * 0.5, q.op >= 0 ? "rgba(79, 70, 229, 0.85)" : "rgba(220, 38, 38, 0.82)");
+        drawBar(q.ni, barW * 0.55, q.ni >= 0 ? "rgba(219, 39, 119, 0.85)" : "rgba(220, 38, 38, 0.9)");
 
-        ctx.fillStyle = hoverIdx === i ? "#ffffff" : "#94a3b8";
+        ctx.fillStyle = hoverIdx === i ? "#0f172a" : "#475569";
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.font = "11px 'JetBrains Mono', Consolas, monospace";
@@ -950,10 +950,10 @@ window.BioCharts = (function () {
       const q = quarters[idx !== null ? idx : n - 1];
       const fmtM = (v) => (v !== null && v !== undefined ? v.toFixed(1) + "%" : "—");
       hudEl.innerHTML = [
-        `<span class="mono" style="color:#e2e8f0;font-weight:700">${q.label}</span>`,
-        `<span style="color:#fbbf24">毛利率 <strong class="mono">${fmtM(q.gm_pct)}</strong></span>`,
-        `<span style="color:#38bdf8">營業利益率 <strong class="mono">${fmtM(q.om_pct)}</strong></span>`,
-        `<span style="color:#f472b6">淨利率 <strong class="mono">${fmtM(q.nm_pct)}</strong></span>`,
+        `<span class="mono" style="color:#0f172a;font-weight:700">${q.label}</span>`,
+        `<span style="color:#b45309">毛利率 <strong class="mono">${fmtM(q.gm_pct)}</strong></span>`,
+        `<span style="color:#0284c7">營業利益率 <strong class="mono">${fmtM(q.om_pct)}</strong></span>`,
+        `<span style="color:#be185d">淨利率 <strong class="mono">${fmtM(q.nm_pct)}</strong></span>`,
       ].join("");
     };
 
@@ -1011,12 +1011,12 @@ window.BioCharts = (function () {
         });
       };
 
-      drawSeries("gm_pct", "#fbbf24");
-      drawSeries("om_pct", "#38bdf8");
-      drawSeries("nm_pct", "#f472b6");
+      drawSeries("gm_pct", "#d97706");
+      drawSeries("om_pct", "#0284c7");
+      drawSeries("nm_pct", "#db2777");
 
       quarters.forEach((q, i) => {
-        ctx.fillStyle = hoverIdx === i ? "#ffffff" : "#94a3b8";
+        ctx.fillStyle = hoverIdx === i ? "#0f172a" : "#475569";
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.fillText(q.label, xFor(i), pad.top + plotH + 8);
@@ -1074,10 +1074,10 @@ window.BioCharts = (function () {
       if (!hudEl) return;
       const q = quarters[idx !== null ? idx : n - 1];
       hudEl.innerHTML = [
-        `<span class="mono" style="color:#e2e8f0;font-weight:700">${q.label}</span>`,
-        `<span style="color:#38bdf8">營業現金流 <strong class="mono">${fmtMoneyShort(q.ocf, finCurrency)}</strong></span>`,
-        `<span style="color:#fbbf24">資本支出 CapEx <strong class="mono">${fmtMoneyShort(q.capex, finCurrency)}</strong></span>`,
-        `<span style="color:${q.fcf >= 0 ? "#00d084" : "#ff4d5a"}">自由現金流 FCF <strong class="mono">${fmtMoneyShort(q.fcf, finCurrency)}</strong></span>`,
+        `<span class="mono" style="color:#0f172a;font-weight:700">${q.label}</span>`,
+        `<span style="color:#0284c7">營業現金流 <strong class="mono">${fmtMoneyShort(q.ocf, finCurrency)}</strong></span>`,
+        `<span style="color:#b45309">資本支出 CapEx <strong class="mono">${fmtMoneyShort(q.capex, finCurrency)}</strong></span>`,
+        `<span style="color:${q.fcf >= 0 ? "#059669" : "#dc2626"}">自由現金流 FCF <strong class="mono">${fmtMoneyShort(q.fcf, finCurrency)}</strong></span>`,
         `<span>資本密度 <strong class="mono">${q.capex_pct !== null && q.capex_pct !== undefined ? q.capex_pct.toFixed(1) + "%" : "—"}</strong></span>`,
       ].join("");
     };
@@ -1104,7 +1104,7 @@ window.BioCharts = (function () {
       quarters.forEach((q, i) => {
         const cx = pad.left + (i + 0.5) * slotW;
         if (hoverIdx === i) {
-          ctx.fillStyle = "rgba(56, 189, 248, 0.08)";
+          ctx.fillStyle = "rgba(2, 132, 199, 0.08)";
           ctx.fillRect(pad.left + i * slotW + 2, pad.top, slotW - 4, plotH);
         }
 
@@ -1115,11 +1115,11 @@ window.BioCharts = (function () {
           ctx.fillRect(cx + xOffset, Math.min(zeroY, yVal), barW, Math.max(2, Math.abs(yVal - zeroY)));
         };
 
-        drawBar(q.ocf, -barW * 1.55, "rgba(56, 189, 248, 0.85)");
-        drawBar(q.capex, -barW * 0.5, "rgba(251, 191, 36, 0.85)");
-        drawBar(q.fcf, barW * 0.55, q.fcf >= 0 ? "rgba(0, 208, 132, 0.85)" : "rgba(255, 77, 90, 0.85)");
+        drawBar(q.ocf, -barW * 1.55, "rgba(2, 132, 199, 0.85)");
+        drawBar(q.capex, -barW * 0.5, "rgba(217, 119, 6, 0.85)");
+        drawBar(q.fcf, barW * 0.55, q.fcf >= 0 ? "rgba(5, 150, 105, 0.85)" : "rgba(220, 38, 38, 0.85)");
 
-        ctx.fillStyle = hoverIdx === i ? "#ffffff" : "#94a3b8";
+        ctx.fillStyle = hoverIdx === i ? "#0f172a" : "#475569";
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.fillText(q.label, cx, pad.top + plotH + 8);
@@ -1190,11 +1190,11 @@ window.BioCharts = (function () {
       if (!hudEl) return;
       const d = days[idx !== null ? idx : n - 1];
       hudEl.innerHTML = [
-        `<span class="mono" style="color:#e2e8f0;font-weight:700">${d.d}</span>`,
-        `<span style="color:${d.foreign >= 0 ? "#ff4d5a" : "#00d084"}">外資 <strong class="mono">${fmtLots(d.foreign)}</strong></span>`,
-        `<span style="color:${d.trust >= 0 ? "#fbbf24" : "#38bdf8"}">投信 <strong class="mono">${fmtLots(d.trust)}</strong></span>`,
-        `<span style="color:${d.dealer >= 0 ? "#c4b5fd" : "#94a3b8"}">自營 <strong class="mono">${fmtLots(d.dealer)}</strong></span>`,
-        `<span style="color:${d.total >= 0 ? "#ff4d5a" : "#00d084"}">三大法人合計 <strong class="mono">${fmtLots(d.total)}</strong></span>`,
+        `<span class="mono" style="color:#0f172a;font-weight:700">${d.d}</span>`,
+        `<span style="color:${d.foreign >= 0 ? "#dc2626" : "#059669"}">外資 <strong class="mono">${fmtLots(d.foreign)}</strong></span>`,
+        `<span style="color:${d.trust >= 0 ? "#d97706" : "#0284c7"}">投信 <strong class="mono">${fmtLots(d.trust)}</strong></span>`,
+        `<span style="color:${d.dealer >= 0 ? "#6d28d9" : "#475569"}">自營 <strong class="mono">${fmtLots(d.dealer)}</strong></span>`,
+        `<span style="color:${d.total >= 0 ? "#dc2626" : "#059669"}">三大法人合計 <strong class="mono">${fmtLots(d.total)}</strong></span>`,
       ].join("");
     };
 
@@ -1220,7 +1220,7 @@ window.BioCharts = (function () {
       days.forEach((d, i) => {
         const cx = pad.left + (i + 0.5) * slotW;
         if (hoverIdx === i) {
-          ctx.fillStyle = "rgba(56, 189, 248, 0.08)";
+          ctx.fillStyle = "rgba(2, 132, 199, 0.08)";
           ctx.fillRect(pad.left + i * slotW + 2, pad.top, slotW - 4, plotH);
         }
 
@@ -1229,10 +1229,10 @@ window.BioCharts = (function () {
           ctx.fillStyle = color;
           ctx.fillRect(cx + xOff, Math.min(zeroY, yVal), barW, Math.max(2, Math.abs(yVal - zeroY)));
         };
-        drawBar(d.foreign || 0, -barW * 1.1, (d.foreign || 0) >= 0 ? "rgba(255,77,90,0.68)" : "rgba(0,208,132,0.68)");
-        drawBar(d.total || 0, 0.1 * barW, (d.total || 0) >= 0 ? "rgba(251,191,36,0.92)" : "rgba(56,189,248,0.85)");
+        drawBar(d.foreign || 0, -barW * 1.1, (d.foreign || 0) >= 0 ? "rgba(220, 38, 38, 0.75)" : "rgba(5, 150, 105, 0.75)");
+        drawBar(d.total || 0, 0.1 * barW, (d.total || 0) >= 0 ? "rgba(217, 119, 6, 0.9)" : "rgba(2, 132, 199, 0.85)");
 
-        ctx.fillStyle = hoverIdx === i ? "#ffffff" : "#94a3b8";
+        ctx.fillStyle = hoverIdx === i ? "#0f172a" : "#475569";
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.fillText(d.d.slice(5), cx, pad.top + plotH + 6);

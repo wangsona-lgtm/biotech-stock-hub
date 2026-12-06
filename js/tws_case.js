@@ -58,21 +58,21 @@
         name: '算力基建（今天的生意）',
         pct: 92.23,
         approx: '約 23.82 億元',
-        color: '#38bdf8',
+        color: '#0284c7',
         desc: '替政府、科研機構與企業建置 AI 運算中心及算力租用（如台灣 AI 雲、國網中心 24.05 億元建置案），為目前核心獲利支柱。'
       },
       {
         name: '算力加值（明天的生意）',
         pct: 5.58,
         approx: '約 1.44 億元',
-        color: '#818cf8',
+        color: '#4f46e5',
         desc: '福爾摩沙大模型 (FFM)、AI 代工服務 (AFS) 與 2026 年 5 月推出之企業平台 AFS Suite，隨企業日常 Token 用量提升而成長。'
       },
       {
         name: '算力調度（後天的生意）',
         pct: 2.19,
         approx: '約 0.57 億元',
-        color: '#00d084',
+        color: '#059669',
         desc: '如「叫車平台」媒合閒置與臨時算力供需（如與友崴合作之「友智雲」，友崴供算力、台智雲營運平台）。'
       }
     ],
@@ -185,11 +185,11 @@
       medAiPeerAvg: [58, 32, 72, 82, 74]
     },
     quadrantPeers: [
-      { name: '台智雲 (7735 興櫃)', x: 18, y: 88, color: '#38bdf8', isTws: true, note: '算力基建 92.23%・醫療 AI 示範擴張期' },
-      { name: '長佳智能 (6841)', x: 76, y: 42, color: '#a78bfa', isTws: false, note: '站內純醫療 AI 軟體／FDA 醫材取證代表' },
-      { name: '明基醫 (4116)', x: 68, y: 58, color: '#00d084', isTws: false, note: 'ICT 佳世達集團醫療設備與通路整合代表' },
-      { name: '聯合骨科 (4129)', x: 84, y: 66, color: '#fbbf24', isTws: false, note: '成熟高毛利醫材外銷歐美日代表' },
-      { name: '保瑞 (6472)', x: 80, y: 82, color: '#f472b6', isTws: false, note: 'CDMO 商業化代工＋美國銷售雙引擎標竿' }
+      { name: '台智雲 (7735 興櫃)', x: 18, y: 88, color: '#0284c7', isTws: true, note: '算力基建 92.23%・醫療 AI 示範擴張期' },
+      { name: '長佳智能 (6841)', x: 76, y: 42, color: '#7c3aed', isTws: false, note: '站內純醫療 AI 軟體／FDA 醫材取證代表' },
+      { name: '明基醫 (4116)', x: 68, y: 58, color: '#059669', isTws: false, note: 'ICT 佳世達集團醫療設備與通路整合代表' },
+      { name: '聯合骨科 (4129)', x: 84, y: 66, color: '#d97706', isTws: false, note: '成熟高毛利醫材外銷歐美日代表' },
+      { name: '保瑞 (6472)', x: 80, y: 82, color: '#db2777', isTws: false, note: 'CDMO 商業化代工＋美國銷售雙引擎標竿' }
     ],
     extendedObservations: [
       {
@@ -226,14 +226,14 @@
       return [cx + Math.cos(ang) * r, cy + Math.sin(ang) * r];
     };
     const rings = [25, 50, 75, 100]
-      .map((p) => `<polygon points="${axes.map((_, i) => pt(i, p).map((n) => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1" stroke-dasharray="${p === 100 ? '' : '3 3'}" />`)
+      .map((p) => `<polygon points="${axes.map((_, i) => pt(i, p).map((n) => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="rgba(71,85,105,0.22)" stroke-width="1" stroke-dasharray="${p === 100 ? '' : '3 3'}" />`)
       .join('');
     const spokes = axes
       .map((lbl, i) => {
         const [x, y] = pt(i, 100);
         const [lx, ly] = pt(i, 124);
-        return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.28)" stroke-width="1" />
-                <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#f1f5f9">${lbl}</text>`;
+        return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(71,85,105,0.22)" stroke-width="1" />
+                <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">${lbl}</text>`;
       })
       .join('');
     const avgPts = avg.map((v, i) => pt(i, v).map((n) => n.toFixed(1)).join(',')).join(' ');
@@ -241,14 +241,14 @@
     const dots = tws
       .map((v, i) => {
         const [x, y] = pt(i, v);
-        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#38bdf8" stroke="#050811" stroke-width="1.5"><title>${axes[i]}: ${v}</title></circle>`;
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"><title>${axes[i]}: ${v}</title></circle>`;
       })
       .join('');
     return `
       <svg viewBox="0 0 330 306" width="100%" style="max-width:320px;" role="img" aria-label="台智雲 vs 醫療 AI 同業五維雷達圖">
         ${rings}${spokes}
-        <polygon points="${avgPts}" fill="rgba(167,139,250,0.20)" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="4 3" />
-        <polygon points="${twsPts}" fill="rgba(56,189,248,0.26)" stroke="#38bdf8" stroke-width="2.6" />
+        <polygon points="${avgPts}" fill="rgba(124,58,237,0.16)" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 3" />
+        <polygon points="${twsPts}" fill="rgba(2,132,199,0.22)" stroke="#0284c7" stroke-width="2.6" />
         ${dots}
       </svg>
     `;
@@ -266,9 +266,9 @@
         const cx = xOf(p.x), cy = yOf(p.y);
         return `
           <g>
-            ${p.isTws ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="12" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2" />` : ''}
-            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${p.isTws ? 6.5 : 5}" fill="${p.color}" stroke="#050811" stroke-width="1.4"><title>${p.name}：${p.note}</title></circle>
-            <text x="${(cx + (p.x > 70 ? -8 : 9)).toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="${p.x > 70 ? 'end' : 'start'}" font-size="${p.isTws ? '11' : '10'}" font-weight="${p.isTws ? '800' : '600'}" fill="${p.isTws ? '#38bdf8' : '#e2e8f0'}">${p.name}</text>
+            ${p.isTws ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="12" fill="rgba(2,132,199,0.18)" stroke="#0284c7" stroke-width="2" />` : ''}
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${p.isTws ? 6.5 : 5}" fill="${p.color}" stroke="#ffffff" stroke-width="1.4"><title>${p.name}：${p.note}</title></circle>
+            <text x="${(cx + (p.x > 70 ? -8 : 9)).toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="${p.x > 70 ? 'end' : 'start'}" font-size="${p.isTws ? '11' : '10'}" font-weight="${p.isTws ? '800' : '600'}" fill="${p.isTws ? '#0284c7' : '#1e293b'}">${p.name}</text>
           </g>
         `;
       })
@@ -276,17 +276,17 @@
 
     return `
       <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="台智雲與站內生技醫材同業商業定位四象限">
-        <rect x="${padL}" y="${padT}" width="${mx - padL}" height="${my - padT}" fill="rgba(56,189,248,0.08)" />
-        <rect x="${mx}" y="${padT}" width="${W - padR - mx}" height="${my - padT}" fill="rgba(0,208,132,0.08)" />
-        <rect x="${padL}" y="${my}" width="${mx - padL}" height="${H - padB - my}" fill="rgba(251,191,36,0.06)" />
-        <rect x="${mx}" y="${my}" width="${W - padR - mx}" height="${H - padB - my}" fill="rgba(167,139,250,0.08)" />
-        <text x="${padL + 8}" y="${padT + 15}" font-size="10" font-weight="800" fill="#38bdf8">大型 AI 算力基建主導區（台智雲現況）</text>
-        <text x="${W - padR - 8}" y="${padT + 15}" text-anchor="end" font-size="10" font-weight="800" fill="#00d084">商業化規模醫材／代工區</text>
-        <text x="${W - padR - 8}" y="${H - padB - 8}" text-anchor="end" font-size="10" font-weight="700" fill="#a78bfa">純醫療 AI 軟體／利基研發區</text>
+        <rect x="${padL}" y="${padT}" width="${mx - padL}" height="${my - padT}" fill="rgba(2,132,199,0.07)" />
+        <rect x="${mx}" y="${padT}" width="${W - padR - mx}" height="${my - padT}" fill="rgba(5,150,105,0.07)" />
+        <rect x="${padL}" y="${my}" width="${mx - padL}" height="${H - padB - my}" fill="rgba(217,119,6,0.07)" />
+        <rect x="${mx}" y="${my}" width="${W - padR - mx}" height="${H - padB - my}" fill="rgba(124,58,237,0.07)" />
+        <text x="${padL + 8}" y="${padT + 15}" font-size="10" font-weight="800" fill="#0284c7">大型 AI 算力基建主導區（台智雲現況）</text>
+        <text x="${W - padR - 8}" y="${padT + 15}" text-anchor="end" font-size="10" font-weight="800" fill="#059669">商業化規模醫材／代工區</text>
+        <text x="${W - padR - 8}" y="${H - padB - 8}" text-anchor="end" font-size="10" font-weight="700" fill="#7c3aed">純醫療 AI 軟體／利基研發區</text>
         <line x1="${mx.toFixed(1)}" y1="${padT}" x2="${mx.toFixed(1)}" y2="${H - padB}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4" />
         <line x1="${padL}" y1="${my.toFixed(1)}" x2="${W - padR}" y2="${my.toFixed(1)}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4" />
-        <text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">專案硬體基建 ⬅──── 經常性醫療／軟體營收純度 ────➔</text>
-        <text x="14" y="${padT + plotH / 2}" transform="rotate(-90 14 ${padT + plotH / 2})" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">營收規模與產能／算力體量 ➔</text>
+        <text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">專案硬體基建 ⬅──── 經常性醫療／軟體營收純度 ────➔</text>
+        <text x="14" y="${padT + plotH / 2}" transform="rotate(-90 14 ${padT + plotH / 2})" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">營收規模與產能／算力體量 ➔</text>
         ${pts}
       </svg>
     `;
@@ -425,14 +425,14 @@
             <div class="tws-rev-layout">
               <div class="tws-donut-wrap">
                 <svg viewBox="0 0 180 180" width="176" height="176" role="img" aria-label="台智雲 2025 年營收結構圓餅圖">
-                  <circle cx="90" cy="90" r="${r}" fill="none" stroke="#38bdf8" stroke-width="24"
+                  <circle cx="90" cy="90" r="${r}" fill="none" stroke="#0284c7" stroke-width="24"
                     stroke-dasharray="${s1.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 90 90)" />
-                  <circle cx="90" cy="90" r="${r}" fill="none" stroke="#818cf8" stroke-width="24"
+                  <circle cx="90" cy="90" r="${r}" fill="none" stroke="#4f46e5" stroke-width="24"
                     stroke-dasharray="${s2.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-s1).toFixed(1)}" transform="rotate(-90 90 90)" />
-                  <circle cx="90" cy="90" r="${r}" fill="none" stroke="#00d084" stroke-width="24"
+                  <circle cx="90" cy="90" r="${r}" fill="none" stroke="#059669" stroke-width="24"
                     stroke-dasharray="${s3.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-(s1 + s2)).toFixed(1)}" transform="rotate(-90 90 90)" />
-                  <text x="90" y="83" text-anchor="middle" font-size="11" fill="#94a3b8">算力基建占比</text>
-                  <text x="90" y="105" text-anchor="middle" font-size="21" font-weight="800" font-family="JetBrains Mono, monospace" fill="#38bdf8">92.23%</text>
+                  <text x="90" y="83" text-anchor="middle" font-size="11" fill="#475569">算力基建占比</text>
+                  <text x="90" y="105" text-anchor="middle" font-size="21" font-weight="800" font-family="JetBrains Mono, monospace" fill="#0284c7">92.23%</text>
                 </svg>
                 <div class="mono" style="font-size:0.74rem; color:var(--text-muted); margin-top:4px; text-align:center;">2025 轉虧為盈<br>2026/09/04 再奪 24.05 億標案</div>
               </div>
@@ -660,7 +660,7 @@
             ${TWS_DATA.moats
               .map(
                 (m, i) => `
-              <article class="tws-feature-card" style="border-top:3px solid ${['#38bdf8', '#818cf8', '#00d084'][i]};">
+              <article class="tws-feature-card" style="border-top:3px solid ${['#0284c7', '#818cf8', '#00d084'][i]};">
                 <div class="tws-feature-title">0${i + 1}. ${m.title}</div>
                 <div class="tws-feature-desc">${m.desc}</div>
               </article>
@@ -726,15 +726,15 @@
             <div class="tws-rev-layout">
               <div class="tws-donut-wrap">
                 <svg viewBox="0 0 180 180" width="160" height="160" role="img" aria-label="台智雲內外銷區域分布示意圖">
-                  <circle cx="90" cy="90" r="${r2}" fill="none" stroke="#38bdf8" stroke-width="22" stroke-dasharray="${domSeg.toFixed(1)} ${c2.toFixed(1)}" transform="rotate(-90 90 90)" />
-                  <circle cx="90" cy="90" r="${r2}" fill="none" stroke="#a78bfa" stroke-width="22" stroke-dasharray="${ovSeg.toFixed(1)} ${c2.toFixed(1)}" stroke-dashoffset="${(-domSeg).toFixed(1)}" transform="rotate(-90 90 90)" />
-                  <text x="90" y="84" text-anchor="middle" font-size="10.5" fill="#94a3b8">台灣境內主權</text>
-                  <text x="90" y="105" text-anchor="middle" font-size="20" font-weight="800" font-family="JetBrains Mono, monospace" fill="#38bdf8">核心主力</text>
+                  <circle cx="90" cy="90" r="${r2}" fill="none" stroke="#0284c7" stroke-width="22" stroke-dasharray="${domSeg.toFixed(1)} ${c2.toFixed(1)}" transform="rotate(-90 90 90)" />
+                  <circle cx="90" cy="90" r="${r2}" fill="none" stroke="#7c3aed" stroke-width="22" stroke-dasharray="${ovSeg.toFixed(1)} ${c2.toFixed(1)}" stroke-dashoffset="${(-domSeg).toFixed(1)}" transform="rotate(-90 90 90)" />
+                  <text x="90" y="84" text-anchor="middle" font-size="10.5" fill="#475569">台灣境內主權</text>
+                  <text x="90" y="105" text-anchor="middle" font-size="20" font-weight="800" font-family="JetBrains Mono, monospace" fill="#0284c7">核心主力</text>
                 </svg>
               </div>
               <div style="display:flex; flex-direction:column; gap:8px;">
                 <div class="tws-feature-meta"><strong>🇹🇼 台灣境內為主：</strong>聚焦台灣國網中心、政府機構、醫學中心（HIS/FHIR）與在地社區藥局，深耕繁體中文主權 AI 與資料不出境剛需。</div>
-                <div class="tws-feature-meta" style="border-color:rgba(129,140,248,0.35); color:#c7d2fe;"><strong>🌐 國際科技結盟：</strong>技術與公益合作串聯 <strong>NVIDIA</strong>（國衛一號算力）與 <strong>高通 Qualcomm</strong>（藥事 AI Agent 邊緣運算），未來具隨華碩集團跨足海外區域主權雲之潛力。</div>
+                <div class="tws-feature-meta" style="border-color:#a5b4fc; background:#eef2ff; color:#4338ca;"><strong>🌐 國際科技結盟：</strong>技術與公益合作串聯 <strong>NVIDIA</strong>（國衛一號算力）與 <strong>高通 Qualcomm</strong>（藥事 AI Agent 邊緣運算），未來具隨華碩集團跨足海外區域主權雲之潛力。</div>
               </div>
             </div>
           </div>

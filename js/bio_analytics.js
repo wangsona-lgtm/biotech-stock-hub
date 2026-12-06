@@ -9,13 +9,13 @@
  *  4. EPS 組成與含金量對比 ＋ 內外銷與海外布局（SVG 區域圓餅圖與跨境風險）
  */
 (function () {
-  const COMPARE_COLORS = ['#38bdf8', '#ff4d5a', '#00d084', '#a78bfa'];
+  const COMPARE_COLORS = ['#0284c7', '#dc2626', '#059669', '#7c3aed'];
   const BASE_FX = { usd: 32.65, jpy: 0.214 };
 
   const SEGMENT_META = {
     cdmo_bio: {
       label: 'CDMO 生物藥代工',
-      color: '#38bdf8',
+      color: '#0284c7',
       lag: '約 1.5 ~ 2 季（無菌針劑／生物反應器耗材與美歐代工合約報價調整）',
       passThrough: '高門檻 FDA/EMA 查廠認證使 CDMO 具備長約轉嫁力，獲利關鍵在產能利用率爬坡與美國《生物安全法》轉單。',
       fxUsd: '北美代工與美國學名藥銷售高度美元計價，美元升值直接推升營收與毛利。',
@@ -26,7 +26,7 @@
     },
     new_drug_hub: {
       label: '新藥研發核心',
-      color: '#a78bfa',
+      color: '#7c3aed',
       lag: '不適用傳統原物料剪刀差（毛利率高達 80%~90%，核心成本在臨床三期 R&D 與藥證推廣）',
       passThrough: '專利新藥與孤兒藥具極強定價權，毛利率常逾 80%；獲利爆發取決於美國保險給付滲透與里程碑授權金入帳。',
       fxUsd: '海外授權簽約金、里程碑金與美國新藥銷售均以美元計價，具顯著正向美元曝險。',
@@ -37,7 +37,7 @@
     },
     specialty_api: {
       label: '特殊學名藥・原料藥・通路',
-      color: '#00d084',
+      color: '#059669',
       lag: '約 1 ~ 2 季（上游原料藥 API 與化學中間體報價 ➔ 傳導至製劑／保健品毛利率）',
       passThrough: '高門檻癌症／中樞神經特殊學名藥與自有保健／藥局通路轉嫁力強，一般學名藥則受台灣健保藥價砍價牽制。',
       fxUsd: '原料藥出口與美國特殊學名藥（如美時血癌藥）高度受美元計價牽動；進口保健原料則為美元成本。',
@@ -48,7 +48,7 @@
     },
     medtech_ai: {
       label: '智慧醫材與 AI 醫療',
-      color: '#fbbf24',
+      color: '#d97706',
       lag: '約 1 ~ 1.5 季（精密金屬／光學與醫療電子零組件成本傳導至醫材毛利）',
       passThrough: '取得美國 FDA 510(k)／PMA 認證之高階微創與人工關節醫材毛利率常逾 60%~75%，具高定價壁壘。',
       fxUsd: '歐美外銷占比高（如聯合骨科、益安授權），美元走強有利毛利率與外幣資產評價。',
@@ -59,7 +59,7 @@
     },
     holding_vc: {
       label: '生技金主與控股集團',
-      color: '#f472b6',
+      color: '#db2777',
       lag: '複合型態（集團本業製藥毛利穩定，但帳面淨利高度受轉投資生技股公允價值評價波動影響）',
       passThrough: '東洋等製藥母艦本業現金流極穩；晟德、鑽石投資等生技投控則須區分本業與處分／評價損益。',
       fxUsd: '旗下轉投資海外臨床與美日授權分潤受美元與日圓匯率雙向影響。',
@@ -70,7 +70,7 @@
     },
     us_biotech: {
       label: '美股生技巨頭',
-      color: '#60a5fa',
+      color: '#2563eb',
       lag: '極低原料敏感度（毛利率 75%~85%，核心決定因素為全球專利獨佔與 GLP-1/單抗產能擴張）',
       passThrough: '掌握全球首創重磅藥（如禮來減重藥 GLP-1、再生元眼科藥），具極強議價力，惟須面對美國 IRA 藥價談判。',
       fxUsd: '美元本位巨頭，海外歐日營收換算受美元強弱影響。',
@@ -81,7 +81,7 @@
     },
     jp_pharma: {
       label: '日本藥廠聯盟',
-      color: '#fb7185',
+      color: '#e11d48',
       lag: '低原料敏感度（毛利率 65%~75%，核心在 ADC 抗體偶聯藥物等次世代技術授權出海）',
       passThrough: '第一三共 ADC（Enhertu）與中外製藥（羅氏體系）憑藉全球重磅新藥享有極高授權與銷售毛利。',
       fxUsd: '美國銷售與阿斯特捷利康／默沙東美元授權分潤占比高，日圓貶值大幅推升日幣計價 EPS！',
@@ -92,7 +92,7 @@
     },
     esb_biotech: {
       label: '興櫃新藥與潛力生技',
-      color: '#2dd4bf',
+      color: '#0d9488',
       lag: '處於臨床研發或商轉早期，尚未進入常態毛利剪刀差階段；關鍵在現金跑道 (Cash Runway)',
       passThrough: '早期創新藥一旦取得孤兒藥資格或完成跨國授權，價值將呈現非線性重估；反之則承受臨床失敗風險。',
       fxUsd: '多國多中心臨床試驗 (MRCT) 委外 CRO 費用以美元計價，美元升值增加研發支出。',
@@ -639,14 +639,14 @@
     };
 
     const rings = [25, 50, 75, 100]
-      .map((p) => `<polygon points="${axes.map((_, i) => pt(i, p).map((n) => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1" stroke-dasharray="${p === 100 ? '' : '3 3'}" />`)
+      .map((p) => `<polygon points="${axes.map((_, i) => pt(i, p).map((n) => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="rgba(71,85,105,0.22)" stroke-width="1" stroke-dasharray="${p === 100 ? '' : '3 3'}" />`)
       .join('');
     const spokes = axes
       .map((ax, i) => {
         const [x, y] = pt(i, 100);
         const [lx, ly] = pt(i, 123);
-        return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.28)" stroke-width="1" />
-                <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">${ax.label}</text>`;
+        return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(71,85,105,0.22)" stroke-width="1" />
+                <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">${ax.label}</text>`;
       })
       .join('');
 
@@ -655,7 +655,7 @@
     const meDots = axes
       .map((ax, i) => {
         const [x, y] = pt(i, fMe[ax.key]);
-        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#38bdf8" stroke="#050811" stroke-width="1.5"><title>${ax.label}: ${fMe[ax.key]} 分</title></circle>`;
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"><title>${ax.label}: ${fMe[ax.key]} 分</title></circle>`;
       })
       .join('');
 
@@ -670,8 +670,8 @@
           <div style="font-size:0.82rem; font-weight:800; color:var(--text-main); margin-bottom:6px;">${s.name} (${s.id}) vs「${s.segmentLabel}」平均</div>
           <svg viewBox="0 0 330 310" width="100%" style="max-width:320px;" role="img" aria-label="生技次族群五力雷達圖">
             ${rings}${spokes}
-            <polygon points="${avgPts}" fill="rgba(148,163,184,0.18)" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3" />
-            <polygon points="${mePts}" fill="rgba(56,189,248,0.26)" stroke="#38bdf8" stroke-width="2.6" />
+            <polygon points="${avgPts}" fill="rgba(71,85,105,0.16)" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3" />
+            <polygon points="${mePts}" fill="rgba(2,132,199,0.22)" stroke="#0284c7" stroke-width="2.6" />
             ${meDots}
           </svg>
           <div style="display:flex; justify-content:center; gap:14px; font-size:0.75rem; color:var(--text-muted);">
@@ -761,8 +761,8 @@
     let grid = '';
     for (let v = Math.ceil(minV / step) * step; v <= maxV; v += step) {
       const y = yOf(v);
-      grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${v === 0 ? '#94a3b8' : 'rgba(148,163,184,0.16)'}" stroke-width="${v === 0 ? '1.4' : '1'}" stroke-dasharray="${v === 0 ? '4 3' : ''}" />
-               <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#94a3b8">${v > 0 ? '+' : ''}${v}%</text>`;
+      grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${v === 0 ? '#94a3b8' : 'rgba(71,85,105,0.16)'}" stroke-width="${v === 0 ? '1.4' : '1'}" stroke-dasharray="${v === 0 ? '4 3' : ''}" />
+               <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#475569">${v > 0 ? '+' : ''}${v}%</text>`;
     }
 
     const refPts = seriesList[0]?.pts || [];
@@ -770,7 +770,7 @@
       .filter((i, idx, arr) => i >= 0 && i < refPts.length && arr.indexOf(i) === idx)
       .map((i) => {
         const x = padL + (i / Math.max(1, refPts.length - 1)) * plotW;
-        return `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#94a3b8">${refPts[i].d.slice(2)}</text>`;
+        return `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#475569">${refPts[i].d.slice(2)}</text>`;
       })
       .join('');
 
@@ -787,7 +787,7 @@
         const lx = padL + plotW;
         const ly = yOf(last.v);
         return `<path d="${d}" fill="none" stroke="${ser.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="4.5" fill="${ser.color}" stroke="#050811" stroke-width="1.5" />
+                <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="4.5" fill="${ser.color}" stroke="#ffffff" stroke-width="1.5" />
                 <text x="${(lx + 7).toFixed(1)}" y="${(ly + 4).toFixed(1)}" font-size="11" font-weight="800" font-family="JetBrains Mono, monospace" fill="${ser.color}">${last.v >= 0 ? '+' : ''}${last.v.toFixed(1)}%</text>`;
       })
       .join('');
@@ -889,11 +889,11 @@
         const isMe = st.id === me.id;
         const col = st.segMeta.color;
         return `<g data-bq="${st.id}" style="cursor:pointer;">
-          ${isMe ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="12" fill="rgba(255,77,90,0.22)" stroke="#ff4d5a" stroke-width="2" />` : ''}
-          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isMe ? 6.5 : 4.8}" fill="${isMe ? '#ff4d5a' : col}" stroke="#050811" stroke-width="1.4">
+          ${isMe ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="12" fill="rgba(220,38,38,0.18)" stroke="#dc2626" stroke-width="2" />` : ''}
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isMe ? 6.5 : 4.8}" fill="${isMe ? '#dc2626' : col}" stroke="#ffffff" stroke-width="1.4">
             <title>${st.id} ${st.name}｜${isPB ? 'P/B' : 'P/E'} ${xv.toFixed(1)}x｜${ym.label}: ${yv.toFixed(1)}%</title>
           </circle>
-          <text x="${(cx + 7).toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" font-size="${isMe ? '11.5' : '9.5'}" font-weight="${isMe ? '800' : '600'}" fill="${isMe ? '#ff4d5a' : '#cbd5e1'}">${st.name}</text>
+          <text x="${(cx + 7).toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" font-size="${isMe ? '11.5' : '9.5'}" font-weight="${isMe ? '800' : '600'}" fill="${isMe ? '#dc2626' : '#cbd5e1'}">${st.name}</text>
         </g>`;
       })
       .join('');
@@ -908,20 +908,20 @@
       </div>
       <div class="ba-chart-box">
         <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="生技全產業估值四象限散佈圖">
-          <rect x="${padL}" y="${padT}" width="${mx - padL}" height="${my - padT}" fill="rgba(0,208,132,0.08)" />
-          <rect x="${mx}" y="${padT}" width="${W - padR - mx}" height="${my - padT}" fill="rgba(56,189,248,0.07)" />
-          <rect x="${padL}" y="${my}" width="${mx - padL}" height="${H - padB - my}" fill="rgba(251,191,36,0.07)" />
-          <rect x="${mx}" y="${my}" width="${W - padR - mx}" height="${H - padB - my}" fill="rgba(255,77,90,0.07)" />
-          <text x="${padL + 10}" y="${padT + 18}" font-size="11" font-weight="800" fill="#00d084">★ 黃金價值區（低倍數＋高${ym.label.split(' ')[0]}）</text>
-          <text x="${W - padR - 10}" y="${padT + 18}" text-anchor="end" font-size="11" font-weight="800" fill="#38bdf8">高成長／高壁壘溢價區</text>
-          <text x="${padL + 10}" y="${H - padB - 10}" font-size="10.5" font-weight="700" fill="#fbbf24">低估修復觀察區</text>
-          <text x="${W - padR - 10}" y="${H - padB - 10}" text-anchor="end" font-size="10.5" font-weight="700" fill="#ff4d5a">研發投入／高估值警戒區</text>
+          <rect x="${padL}" y="${padT}" width="${mx - padL}" height="${my - padT}" fill="rgba(5,150,105,0.07)" />
+          <rect x="${mx}" y="${padT}" width="${W - padR - mx}" height="${my - padT}" fill="rgba(2,132,199,0.07)" />
+          <rect x="${padL}" y="${my}" width="${mx - padL}" height="${H - padB - my}" fill="rgba(217,119,6,0.07)" />
+          <rect x="${mx}" y="${my}" width="${W - padR - mx}" height="${H - padB - my}" fill="rgba(220,38,38,0.07)" />
+          <text x="${padL + 10}" y="${padT + 18}" font-size="11" font-weight="800" fill="#059669">★ 黃金價值區（低倍數＋高${ym.label.split(' ')[0]}）</text>
+          <text x="${W - padR - 10}" y="${padT + 18}" text-anchor="end" font-size="11" font-weight="800" fill="#0284c7">高成長／高壁壘溢價區</text>
+          <text x="${padL + 10}" y="${H - padB - 10}" font-size="10.5" font-weight="700" fill="#d97706">低估修復觀察區</text>
+          <text x="${W - padR - 10}" y="${H - padB - 10}" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">研發投入／高估值警戒區</text>
           <line x1="${mx.toFixed(1)}" y1="${padT}" x2="${mx.toFixed(1)}" y2="${H - padB}" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5 4" />
           <line x1="${padL}" y1="${my.toFixed(1)}" x2="${W - padR}" y2="${my.toFixed(1)}" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5 4" />
-          <text x="${(mx + 4).toFixed(1)}" y="${H - padB + 15}" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#94a3b8">中位 ${xMed}x</text>
-          <text x="${padL - 6}" y="${(my + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#94a3b8">${ym.med}%</text>
-          <text x="${padL + plotW / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cbd5e1">${xLabel}</text>
-          <text x="15" y="${padT + plotH / 2}" transform="rotate(-90 15 ${padT + plotH / 2})" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cbd5e1">${ym.label}</text>
+          <text x="${(mx + 4).toFixed(1)}" y="${H - padB + 15}" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#475569">中位 ${xMed}x</text>
+          <text x="${padL - 6}" y="${(my + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#475569">${ym.med}%</text>
+          <text x="${padL + plotW / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">${xLabel}</text>
+          <text x="15" y="${padT + plotH / 2}" transform="rotate(-90 15 ${padT + plotH / 2})" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">${ym.label}</text>
           ${pts}
         </svg>
       </div>
@@ -972,7 +972,7 @@
           </div>
           <div class="ba-grid-3">
             ${s.moats.map((m, idx) => `
-              <article class="ba-info-card" style="border-top:3px solid ${['#38bdf8', '#a78bfa', '#00d084'][idx]};">
+              <article class="ba-info-card" style="border-top:3px solid ${['#0284c7', '#7c3aed', '#059669'][idx]};">
                 <h4>0${idx + 1}. ${m.title}</h4>
                 <p>${m.desc}</p>
               </article>
@@ -1065,11 +1065,11 @@
           <div class="ba-radar-layout">
             <div class="ba-chart-box" style="text-align:center;">
               <svg viewBox="0 0 180 180" width="174" height="174" role="img" aria-label="生技個股內外銷區域圓餅圖">
-                <circle cx="90" cy="90" r="${r}" fill="none" stroke="#38bdf8" stroke-width="24" stroke-dasharray="${d1.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 90 90)" />
-                <circle cx="90" cy="90" r="${r}" fill="none" stroke="#a78bfa" stroke-width="24" stroke-dasharray="${d2.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-d1).toFixed(1)}" transform="rotate(-90 90 90)" />
-                <circle cx="90" cy="90" r="${r}" fill="none" stroke="#00d084" stroke-width="24" stroke-dasharray="${d3.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-(d1 + d2)).toFixed(1)}" transform="rotate(-90 90 90)" />
-                <text x="90" y="84" text-anchor="middle" font-size="11" fill="#94a3b8">美國占比</text>
-                <text x="90" y="106" text-anchor="middle" font-size="21" font-weight="800" font-family="JetBrains Mono, monospace" fill="#38bdf8">${reg.us}%</text>
+                <circle cx="90" cy="90" r="${r}" fill="none" stroke="#0284c7" stroke-width="24" stroke-dasharray="${d1.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 90 90)" />
+                <circle cx="90" cy="90" r="${r}" fill="none" stroke="#7c3aed" stroke-width="24" stroke-dasharray="${d2.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-d1).toFixed(1)}" transform="rotate(-90 90 90)" />
+                <circle cx="90" cy="90" r="${r}" fill="none" stroke="#059669" stroke-width="24" stroke-dasharray="${d3.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-(d1 + d2)).toFixed(1)}" transform="rotate(-90 90 90)" />
+                <text x="90" y="84" text-anchor="middle" font-size="11" fill="#475569">美國占比</text>
+                <text x="90" y="106" text-anchor="middle" font-size="21" font-weight="800" font-family="JetBrains Mono, monospace" fill="#0284c7">${reg.us}%</text>
               </svg>
               <div style="display:flex; justify-content:center; gap:12px; font-size:0.74rem; color:var(--text-muted); margin-top:4px;">
                 <span><span class="ba-dot" style="background:#38bdf8"></span> 美國 ${reg.us}%</span>

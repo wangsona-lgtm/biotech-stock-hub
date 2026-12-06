@@ -160,9 +160,9 @@ window.BioAllianceGraph = (function () {
   };
 
   const MKT_BADGE = {
-    TW: { text: "TW", bg: "rgba(56,189,248,0.18)", fg: "#38bdf8" },
-    US: { text: "US", bg: "rgba(167,139,250,0.18)", fg: "#c4b5fd" },
-    JP: { text: "JP", bg: "rgba(244,114,182,0.18)", fg: "#f9a8d4" },
+    TW: { text: "TW", bg: "#e0f2fe", fg: "#0369a1" },
+    US: { text: "US", bg: "#ede9fe", fg: "#6d28d9" },
+    JP: { text: "JP", bg: "#fce7f3", fg: "#be185d" },
   };
 
   let activeFocusId = null;
@@ -268,33 +268,33 @@ window.BioAllianceGraph = (function () {
     ];
 
     const edgeColors = {
-      invest: "#fbbf24",
-      us: "#38bdf8",
-      jp: "#f472b6",
+      invest: "#d97706",
+      us: "#0284c7",
+      jp: "#db2777",
     };
 
     let svg = `
       <svg class="supply-svg" viewBox="0 0 1280 1125" role="img" aria-label="台美日生技金主轉投資與美日合作聯盟圖">
         <defs>
           <marker id="arrow-invest" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#fbbf24" />
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#d97706" />
           </marker>
           <marker id="arrow-us" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38bdf8" />
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0284c7" />
           </marker>
           <marker id="arrow-jp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f472b6" />
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#db2777" />
           </marker>
         </defs>
 
-        <rect x="10"  y="40" width="236" height="992" rx="14" fill="rgba(15,23,42,0.44)" stroke="rgba(251,191,36,0.18)" />
-        <rect x="326" y="40" width="248" height="992" rx="14" fill="rgba(15,23,42,0.50)" stroke="rgba(56,189,248,0.20)" />
-        <rect x="654" y="40" width="248" height="992" rx="14" fill="rgba(15,23,42,0.44)" stroke="rgba(56,189,248,0.16)" />
-        <rect x="982" y="40" width="288" height="992" rx="14" fill="rgba(15,23,42,0.44)" stroke="rgba(244,114,182,0.20)" />
+        <rect x="10"  y="40" width="236" height="992" rx="14" fill="#fffbeb" stroke="#fcd34d" />
+        <rect x="326" y="40" width="248" height="992" rx="14" fill="#f0f9ff" stroke="#7dd3fc" />
+        <rect x="654" y="40" width="248" height="992" rx="14" fill="#0f172a" stroke="#cbd5e1" />
+        <rect x="982" y="40" width="288" height="992" rx="14" fill="#fdf2f8" stroke="#f9a8d4" />
     `;
 
     colHeaders.forEach((h) => {
-      svg += `<text x="${h.x}" y="1024" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" font-family="Inter, Noto Sans TC, sans-serif">${h.title}</text>`;
+      svg += `<text x="${h.x}" y="1024" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" font-family="Inter, Noto Sans TC, sans-serif">${h.title}</text>`;
     });
 
     const orderedEdges = [
@@ -304,7 +304,7 @@ window.BioAllianceGraph = (function () {
 
     orderedEdges.forEach((e) => {
       const hi = isEdgeHighlighted(e);
-      const color = edgeColors[e.type] || "#38bdf8";
+      const color = edgeColors[e.type] || "#0284c7";
       const dash = e.type === "jp" ? 'stroke-dasharray="6,3"' : e.type === "us" ? 'stroke-dasharray="8,3"' : "";
       const opacity = hi ? (activeFocusId ? 0.95 : 0.62) : 0.07;
       const width = hi && activeFocusId ? 2.4 : 1.5;
@@ -323,7 +323,7 @@ window.BioAllianceGraph = (function () {
       let pct = null;
       let isUp = false;
       let isDown = false;
-      let pctColor = "#94a3b8";
+      let pctColor = "#475569";
       let displayName = pos.name || id;
       let displayCode = pos.ext ? "聯盟節點" : id;
       let priceTxt = pos.ext ? "上市櫃/國際集團" : "";
@@ -334,31 +334,31 @@ window.BioAllianceGraph = (function () {
         pct = s.latest.change_pct;
         isUp = pct > 0;
         isDown = pct < 0;
-        pctColor = isUp ? "#ff4d5a" : isDown ? "#00d084" : "#94a3b8";
+        pctColor = isUp ? "#dc2626" : isDown ? "#059669" : "#475569";
         displayName = s.name.split(" ")[0];
         priceTxt = `${fmtPrice(s.latest.close, s)} ${s.currency === "TWD" ? "" : s.currency}`.trim();
         pctTxt = fmtPct(pct);
       }
 
       const borderStroke = isFocused
-        ? "#ffffff"
+        ? "#0284c7"
         : pos.ext
         ? (mkt === "JP" ? "rgba(244,114,182,0.55)" : mkt === "US" ? "rgba(56,189,248,0.55)" : "rgba(251,191,36,0.55)")
         : pos.hub
-        ? "#38bdf8"
+        ? "#0284c7"
         : isUp
         ? "rgba(255,77,90,0.55)"
         : isDown
         ? "rgba(0,208,132,0.55)"
-        : "rgba(56,189,248,0.3)";
+        : "#475569";
 
       const fillBg = isFocused
-        ? "rgba(30, 58, 138, 0.94)"
+        ? "#dbeafe"
         : pos.ext
-        ? "rgba(18, 24, 44, 0.94)"
+        ? "#ffffff"
         : pos.hub
-        ? "rgba(12, 34, 64, 0.96)"
-        : "rgba(11, 18, 34, 0.94)";
+        ? "#e0f2fe"
+        : "#ffffff";
 
       const mb = MKT_BADGE[mkt] || MKT_BADGE.TW;
 
@@ -368,13 +368,13 @@ window.BioAllianceGraph = (function () {
                 fill="${fillBg}" stroke="${borderStroke}" stroke-width="${isFocused ? 2.5 : pos.hub ? 2 : 1.3}" />
           <rect x="${pos.x + pos.w - 32}" y="${pos.y + 7}" width="24" height="15" rx="4" fill="${mb.bg}" />
           <text x="${pos.x + pos.w - 20}" y="${pos.y + 17.5}" text-anchor="middle" fill="${mb.fg}" font-size="9" font-weight="800" font-family="JetBrains Mono, Consolas, monospace">${mb.text}</text>
-          <text x="${pos.x + 10}" y="${pos.y + 19}" fill="#f8fafc" font-size="12" font-weight="800" font-family="Inter, Noto Sans TC, sans-serif">
-            ${displayName} <tspan fill="${pos.ext ? "#fbbf24" : "#38bdf8"}" font-size="10" font-family="JetBrains Mono, Consolas, monospace">${displayCode}</tspan>
+          <text x="${pos.x + 10}" y="${pos.y + 19}" fill="#0f172a" font-size="12" font-weight="800" font-family="Inter, Noto Sans TC, sans-serif">
+            ${displayName} <tspan fill="${pos.ext ? "#b45309" : "#0284c7"}" font-size="10" font-family="JetBrains Mono, Consolas, monospace">${displayCode}</tspan>
           </text>
-          <text x="${pos.x + 10}" y="${pos.y + 34}" fill="#94a3b8" font-size="9.5" font-family="Inter, Noto Sans TC, sans-serif">
+          <text x="${pos.x + 10}" y="${pos.y + 34}" fill="#475569" font-size="9.5" font-family="Inter, Noto Sans TC, sans-serif">
             ${pos.role}
           </text>
-          <text x="${pos.x + 10}" y="${pos.y + pos.h - 8}" fill="#cbd5e1" font-size="10.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">
+          <text x="${pos.x + 10}" y="${pos.y + pos.h - 8}" fill="#334155" font-size="10.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">
             ${priceTxt}
           </text>
           <text x="${pos.x + pos.w - 10}" y="${pos.y + pos.h - 8}" text-anchor="end" fill="${pctColor}" font-size="10.5" font-weight="800" font-family="JetBrains Mono, Consolas, monospace">
@@ -399,12 +399,12 @@ window.BioAllianceGraph = (function () {
           ${activeFocusId ? `<button class="seg-pill" id="sgClearFocusBtn" style="border-color:var(--amber);color:var(--amber)">✕ 清除鎖定 (${NODES[activeFocusId]?.name || activeFocusId})</button>` : ""}
         </div>
         <div class="sg-legend">
-          <span><strong class="mono" style="color:#38bdf8">[TW]</strong> 台灣</span>
-          <span><strong class="mono" style="color:#c4b5fd">[US]</strong> 美國</span>
-          <span><strong class="mono" style="color:#f9a8d4">[JP]</strong> 日本</span>
-          <span><i class="lg-line" style="background:#fbbf24"></i> 上市櫃轉投資(%)</span>
-          <span><i class="lg-line lg-dash" style="border-color:#38bdf8"></i> 美國合作 / MOU</span>
-          <span><i class="lg-line lg-dash" style="border-color:#f472b6"></i> 日本合作 / MOU</span>
+          <span><strong class="mono" style="color:#0284c7">[TW]</strong> 台灣</span>
+          <span><strong class="mono" style="color:#6d28d9">[US]</strong> 美國</span>
+          <span><strong class="mono" style="color:#be185d">[JP]</strong> 日本</span>
+          <span><i class="lg-line" style="background:#d97706"></i> 上市櫃轉投資(%)</span>
+          <span><i class="lg-line lg-dash" style="border-color:#0284c7"></i> 美國合作 / MOU</span>
+          <span><i class="lg-line lg-dash" style="border-color:#db2777"></i> 日本合作 / MOU</span>
         </div>
       </div>
       <div class="sg-canvas-scroll">${svg}</div>
@@ -441,7 +441,7 @@ window.BioAllianceGraph = (function () {
     if (inspectorEl) {
       if (!activeFocusId) {
         inspectorEl.innerHTML = `
-          <span style="color:var(--text-muted)">💡 <strong>金主轉投資與美日聯盟互動圖：</strong>點擊上方「<strong>🏦 上市櫃金主轉投資鏈</strong>」、「<strong>🇯🇵 日本合作・入股・MOU</strong>」或任一公司節點（如 <strong class="mono" style="color:#fbbf24">4123 晟德</strong>、<strong class="mono" style="color:#38bdf8">6589 台康生技</strong>、<strong class="mono" style="color:#38bdf8">4726 永昕</strong>）即可鎖定查看持股比例與美日合作明細；雙擊生技股節點可跳轉 K 線。</span>
+          <span style="color:var(--text-muted)">💡 <strong>金主轉投資與美日聯盟互動圖：</strong>點擊上方「<strong>🏦 上市櫃金主轉投資鏈</strong>」、「<strong>🇯🇵 日本合作・入股・MOU</strong>」或任一公司節點（如 <strong class="mono" style="color:#b45309">4123 晟德</strong>、<strong class="mono" style="color:#0284c7">6589 台康生技</strong>、<strong class="mono" style="color:#0284c7">4726 永昕</strong>）即可鎖定查看持股比例與美日合作明細；雙擊生技股節點可跳轉 K 線。</span>
         `;
       } else {
         const pos = NODES[activeFocusId];
@@ -456,7 +456,7 @@ window.BioAllianceGraph = (function () {
             const partnerName = partnerStock
               ? `${partnerStock.name.split(" ")[0]} (${partnerId})`
               : (pNode ? pNode.name : partnerId);
-            const tagColor = e.type === "invest" ? "#fbbf24" : e.type === "jp" ? "#f472b6" : "#38bdf8";
+            const tagColor = e.type === "invest" ? "#b45309" : e.type === "jp" ? "#db2777" : "#0284c7";
             return `<div class="sg-rel-item"><span class="mono" style="color:${tagColor};font-weight:700">${arrow} ${partnerName}</span>：${e.label}</div>`;
           })
           .join("");

@@ -3,7 +3,7 @@
  */
 (function () {
   const WATCHLIST_KEY = "bio_pulse_watchlist_v1";
-  const COMPARE_PALETTE = ["#38bdf8", "#ff4d5a", "#fbbf24", "#00d084", "#a78bfa", "#fb7185"];
+  const COMPARE_PALETTE = ["#0284c7", "#dc2626", "#d97706", "#059669", "#7c3aed", "#db2777"];
 
   const state = {
     data: null,
@@ -314,8 +314,8 @@
       </div>
       <div class="kpi-card">
         <div class="kpi-label"><span>台股金主轉投資與美日聯盟</span><span class="mono">${twStocks.length} 檔台股</span></div>
-        <div class="kpi-value mono" style="font-size:1.15rem;color:#fde047">${twBackerCount} 檔金主入股 · ${twMouCount} 檔 MOU/合資</div>
-        <div class="kpi-sub">🇯🇵 日本合作 <span class="mono" style="color:#f9a8d4">${twJpCount} 檔</span> ｜ 🇺🇸 美國合作 <span class="mono" style="color:var(--cyan)">${twUsCount} 檔</span></div>
+        <div class="kpi-value mono" style="font-size:1.15rem;color:#b45309">${twBackerCount} 檔金主入股 · ${twMouCount} 檔 MOU/合資</div>
+        <div class="kpi-sub">🇯🇵 日本合作 <span class="mono" style="color:#be185d">${twJpCount} 檔</span> ｜ 🇺🇸 美國合作 <span class="mono" style="color:var(--cyan)">${twUsCount} 檔</span></div>
       </div>
     `;
   }
@@ -501,7 +501,7 @@
     const investees = cb.investees || [];
     if (investees.length) {
       html += `
-        <div style="margin-top:12px;font-size:0.78rem;font-weight:700;color:#c7d2fe">🏛️ 旗下轉投資生技子公司與持股比例：</div>
+        <div style="margin-top:12px;font-size:0.78rem;font-weight:700;color:#4338ca">🏛️ 旗下轉投資生技子公司與持股比例：</div>
         <div class="investee-grid">
           ${investees.map((sub) => {
             const subJump = state.stocksById.has(sub.ticker);
@@ -509,7 +509,7 @@
               <button class="investee-chip" ${subJump ? `data-jump-id="${sub.ticker}"` : ""}>
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px">
                   <strong style="font-size:0.82rem">${escHtml(sub.name)} <span class="mono" style="color:var(--cyan);font-size:0.74rem">${escHtml(sub.ticker)}</span></strong>
-                  <span class="mono" style="color:#fde047;font-weight:800;font-size:0.82rem">${sub.pct}%</span>
+                  <span class="mono" style="color:#b45309;font-weight:800;font-size:0.82rem">${sub.pct}%</span>
                 </div>
                 <div style="font-size:0.71rem;color:var(--text-muted);line-height:1.4">${escHtml(sub.note || "")}</div>
               </button>
@@ -587,7 +587,7 @@
             <h2>${s.name} <span class="mono" style="color:var(--cyan);font-size:1.2rem">${s.id}</span></h2>
             <span class="tag-chip">${s.segment_label}</span>
             <span class="tag-chip tag-exchange mono">${s.exchange} · ${s.currency}</span>
-            ${s.fundamentals.earnings_date ? `<span class="tag-chip" style="background:rgba(251,191,36,0.12);border-color:rgba(251,191,36,0.3);color:#fde047">📅 財報 ${s.fundamentals.earnings_date}</span>` : ""}
+            ${s.fundamentals.earnings_date ? `<span class="tag-chip" style="background:#fef3c7;border-color:#f59e0b;color:#b45309">📅 財報 ${s.fundamentals.earnings_date}</span>` : ""}
             <button class="btn" id="heroStarBtn" style="padding:4px 10px;font-size:0.76rem">
               <span style="color:${starred ? "var(--amber)" : "var(--text-dim)"}">★</span> ${starred ? "已加自選" : "加入自選"}
             </button>
@@ -741,7 +741,7 @@
 
       const tdccHtml = td
         ? `
-          <div class="chip-box-main mono" style="color:#fde047">${whalePct.toFixed(2)}% <span style="font-size:0.74rem;color:var(--text-dim)">(千張大戶 ${td.big1000_holders} 人)</span></div>
+          <div class="chip-box-main mono" style="color:#b45309">${whalePct.toFixed(2)}% <span style="font-size:0.74rem;color:var(--text-dim)">(千張大戶 ${td.big1000_holders} 人)</span></div>
           <div class="chip-bar-track" title="黃:千張大戶 / 藍:400~1000張 / 粉:5張以下散戶">
             <div class="chip-bar-whale" style="width:${whalePct}%"></div>
             <div class="chip-bar-mid" style="width:${mid400Pct}%"></div>
@@ -807,7 +807,7 @@
       return;
     }
 
-    const palette = ["#38bdf8", "#818cf8", "#fbbf24", "#f472b6", "#00d084"];
+    const palette = ["#0284c7", "#4f46e5", "#d97706", "#db2777", "#059669"];
     const hasPct = mix.items.some((it) => typeof it.pct === "number");
     let barHtml = "";
     if (hasPct) {
@@ -1022,11 +1022,11 @@
           <td class="mono" style="font-weight:700">${fmtPrice(s.latest.close, s)} <span style="font-size:0.7rem;color:var(--text-dim)">${s.currency}</span></td>
           <td class="mono ${chgClass(s.latest.change_pct)}" style="font-weight:700">${fmtPct(s.latest.change_pct)}</td>
           <td class="mono ${chgClass(s.metrics.ret_20d)}">${fmtPct(s.metrics.ret_20d)}</td>
-          <td style="text-align:left;max-width:260px;white-space:normal;line-height:1.35;color:${s.capital_backers?.has_listed_backer ? "#fde047" : "var(--text-muted)"}">${escHtml(backerTxt)}</td>
-          <td style="text-align:left;max-width:220px;white-space:normal;line-height:1.35;color:${s.intl_coop?.has_jp ? "#f9a8d4" : "var(--text-dim)"}">${escHtml(jpTxt)}${s.intl_coop?.has_jp ? mouTag : ""}</td>
-          <td style="text-align:left;max-width:220px;white-space:normal;line-height:1.35;color:${s.intl_coop?.has_us ? "#7dd3fc" : "var(--text-dim)"}">${escHtml(usTxt)}${s.intl_coop?.has_us && !s.intl_coop?.has_jp ? mouTag : ""}</td>
+          <td style="text-align:left;max-width:260px;white-space:normal;line-height:1.35;color:${s.capital_backers?.has_listed_backer ? "#b45309" : "var(--text-muted)"}">${escHtml(backerTxt)}</td>
+          <td style="text-align:left;max-width:220px;white-space:normal;line-height:1.35;color:${s.intl_coop?.has_jp ? "#be185d" : "var(--text-dim)"}">${escHtml(jpTxt)}${s.intl_coop?.has_jp ? mouTag : ""}</td>
+          <td style="text-align:left;max-width:220px;white-space:normal;line-height:1.35;color:${s.intl_coop?.has_us ? "#0369a1" : "var(--text-dim)"}">${escHtml(usTxt)}${s.intl_coop?.has_us && !s.intl_coop?.has_jp ? mouTag : ""}</td>
           <td class="mono ${chgClass(i5v)}" style="font-weight:700">${i5Txt}</td>
-          <td class="mono" style="color:${b1000 >= 45 ? "#fde047" : "var(--text-main)"}">${b1000Txt}</td>
+          <td class="mono" style="color:${b1000 >= 45 ? "#b45309" : "var(--text-main)"}">${b1000Txt}</td>
           <td class="mono">${s.fundamentals.pb ? s.fundamentals.pb.toFixed(2) + "x" : "—"}</td>
           <td class="mono">${s.fundamentals.pe ? s.fundamentals.pe.toFixed(1) + "x" : "—"}</td>
           <td class="mono">${s.metrics.rsi14 !== null ? s.metrics.rsi14.toFixed(1) : "—"}</td>
@@ -1179,7 +1179,7 @@
                 <td class="mono" style="font-weight:700">${fmtFinMoney(q.rev, finCur)}</td>
                 <td class="mono ${qoqCls}">${fmtPct(q.qoq_rev_pct)}</td>
                 <td class="mono">${fmtFinMoney(q.gp, finCur)}</td>
-                <td class="mono" style="color:#fbbf24;font-weight:700">${q.gm_pct !== null && q.gm_pct !== undefined ? q.gm_pct.toFixed(1) + "%" : "—"}</td>
+                <td class="mono" style="color:#b45309;font-weight:700">${q.gm_pct !== null && q.gm_pct !== undefined ? q.gm_pct.toFixed(1) + "%" : "—"}</td>
                 <td class="mono">${fmtFinMoney(q.op, finCur)}</td>
                 <td class="mono">${q.om_pct !== null && q.om_pct !== undefined ? q.om_pct.toFixed(1) + "%" : "—"}</td>
                 <td class="mono">${fmtFinMoney(q.ni, finCur)}</td>
@@ -1254,7 +1254,7 @@
         const f = s.fundamentals;
         const m = s.metrics;
         const vs3 = m.vs_nbi_3m;
-        const isSel = s.id === state.selectedId ? 'style="background:rgba(56,189,248,0.12)"' : "";
+        const isSel = s.id === state.selectedId ? 'style="background:#e0f2fe"' : "";
         return `
           <tr data-peer-id="${s.id}" ${isSel}>
             <td>
@@ -1266,11 +1266,11 @@
             <td class="mono">${f.pe ? f.pe.toFixed(1) + "x" : "—"}</td>
             <td class="mono" style="color:var(--cyan);font-weight:700">${f.forward_pe ? f.forward_pe.toFixed(1) + "x" : "—"}</td>
             <td class="mono">${f.ps ? f.ps.toFixed(2) + "x" : "—"}</td>
-            <td class="mono" style="color:#fbbf24;font-weight:700">${f.gross_margin !== null && f.gross_margin !== undefined ? f.gross_margin.toFixed(1) + "%" : "—"}</td>
+            <td class="mono" style="color:#b45309;font-weight:700">${f.gross_margin !== null && f.gross_margin !== undefined ? f.gross_margin.toFixed(1) + "%" : "—"}</td>
             <td class="mono">${f.operating_margin !== null && f.operating_margin !== undefined ? f.operating_margin.toFixed(1) + "%" : "—"}</td>
             <td class="mono ${chgClass(f.revenue_growth)}">${f.revenue_growth !== null && f.revenue_growth !== undefined ? fmtPct(f.revenue_growth) : "—"}</td>
             <td class="mono ${chgClass(vs3)}">${vs3 !== null && vs3 !== undefined ? `${vs3 >= 0 ? "+" : ""}${vs3.toFixed(1)} pp` : "—"}</td>
-            <td class="mono" style="color:#fde047">${f.earnings_date || "—"}</td>
+            <td class="mono" style="color:#b45309">${f.earnings_date || "—"}</td>
           </tr>
         `;
       })
